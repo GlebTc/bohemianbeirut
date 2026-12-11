@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./HeroVisual.module.css";
+import { CAROUSEL_INTERVAL_MS } from "./carousel-config";
 
-const ROTATION_INTERVAL_MS = 2000;
 const SCENES = [
   { time: 0, label: "A table to share" },
   { time: 3.8, label: "The dining room" },
@@ -75,7 +75,7 @@ export default function HeroVisual() {
     if (!shouldLoadVideo) return;
     const rotationTimer = window.setTimeout(() => {
       navigateToScene((activeSceneRef.current + 1) % SCENES.length);
-    }, ROTATION_INTERVAL_MS);
+    }, CAROUSEL_INTERVAL_MS);
     return () => window.clearTimeout(rotationTimer);
   }, [activeScene, navigateToScene, shouldLoadVideo]);
 

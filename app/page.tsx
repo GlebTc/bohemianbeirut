@@ -26,7 +26,7 @@ export default function Home() {
       </section>
       <section className={styles.about} aria-labelledby="about-title">
         <div className={styles.tableMoment} aria-label="This might get personal">
-          <Image className={styles.tablePhoto} src="/images/hero.jpg" alt="Friends reaching to share a Lebanese meal" fill sizes="100vw" loading="lazy" />
+          <Image className={styles.tablePhoto} src="/images/original/shared-table.jpg" alt="Friends reaching across a table of Lebanese dishes" fill sizes="100vw" loading="lazy" />
           <div className={styles.tableShade} />
           <h2>This might<br className={styles.mobileOnly} /> get personal</h2>
         </div>

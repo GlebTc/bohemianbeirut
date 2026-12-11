@@ -1,5 +1,5 @@
 .hero {
-  width: min(100% - 40px, 1240px);
+  width: min(100% - 40px, 1600px);
   margin: 16px auto 0;
   display: grid;
   grid-template-columns: 1fr;
@@ -63,7 +63,7 @@
 .aboutCopy > p:not(.eyebrow), .cateringCopy > p:not(.eyebrow) { color: var(--plum); font-size: 15px; line-height: 1.7; }
 .aboutCopy .textLink { display: inline-block; margin-top: 10px; color: var(--green); }
 .catering { display: grid; background: #f3e3d3; scroll-margin-top: 104px; }
-.cateringPhoto { min-height: 270px; background: linear-gradient(0deg, rgba(35,28,27,.08), rgba(35,28,27,.08)), url("/images/hero.jpg") center 52% / cover; }
+.cateringPhoto { min-height: 270px; background: linear-gradient(0deg, rgba(35,28,27,.08), rgba(35,28,27,.08)), url("/images/original/catering.jpg") center 52% / cover; }
 .cateringCopy { padding: 34px 24px 38px; scroll-margin-top: 104px; }
 .cateringCopy .eyebrow { margin-top: 0; }
 .cateringCopy h2 { font-size: clamp(37px, 9vw, 54px); }
@@ -83,7 +83,7 @@
 .spot a { color: var(--green); font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
 
 @media (min-width: 760px) {
-  .hero { min-height: 550px; margin-top: 20px; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 112px); align-items: center; }
+  .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, calc(100svh - 100px)); margin-top: 0; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
   .heroCopy { padding: 50px 0; }
   .hero h1 { font-size: clamp(68px, 7vw, 104px); }
   .desktopBreak { display: block; }
@@ -94,13 +94,15 @@
   .tableMoment { min-height: 430px; }
   .tablePhoto { object-position: 50% 53%; }
   .mobileOnly { display: none; }
-  .about { padding: 0 max(40px, calc((100vw - 1100px) / 2)) 90px; grid-template-columns: .9fr 1.1fr; gap: 65px; }
-  .about .tableMoment { grid-column: 1 / -1; width: calc(100% + 2 * max(40px, (100vw - 1100px) / 2)); margin: 0 calc(-1 * max(40px, (100vw - 1100px) / 2)) 15px; }
+  .about { padding: 0 max(40px, calc((100vw - 1320px) / 2)) 90px; grid-template-columns: .9fr 1.1fr; gap: 65px; }
+  .about .tableMoment { grid-column: 1 / -1; width: calc(100% + 2 * max(40px, (100vw - 1320px) / 2)); margin: 0 calc(-1 * max(40px, (100vw - 1320px) / 2)) 15px; }
   .aboutArt { width: 100%; max-width: 430px; }
   .catering { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .cateringPhoto { min-height: 500px; }
   .cateringCopy { padding: 62px clamp(32px, 7vw, 100px); align-self: center; }
-  .spotGrid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .spots { padding-inline: max(40px, calc((100vw - 1320px) / 2)); }
+  .spotsHead, .spotGrid { width: 100%; }
+  .spotGrid { grid-template-columns: 1fr 1fr; gap: 36px; }
 }
 
 @media (max-width: 380px) {
