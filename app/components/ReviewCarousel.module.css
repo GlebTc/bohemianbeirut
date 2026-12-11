@@ -1,0 +1,13 @@
+.section { padding: 62px 20px 56px; background: var(--plum); color: var(--cream); text-align: center; }
+.inner { width: min(100%, 760px); margin: auto; }
+.kicker { color: #f0aeaa; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.flower { width: 31px; height: 31px; margin: 16px auto 8px; filter: brightness(0) saturate(100%) invert(72%) sepia(25%) saturate(672%) hue-rotate(313deg) brightness(92%) contrast(89%); }
+.quote { min-height: 190px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; }
+.quote blockquote { margin: 0; font-family: var(--serif); font-size: clamp(25px, 6vw, 39px); line-height: 1.25; }
+.quote figcaption { margin-top: 19px; color: #f0aeaa; font-size: 14px; }
+.controls { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 14px; }
+.controls button { min-height: 44px; padding: 8px 6px; border: 0; color: var(--cream); background: transparent; font: inherit; cursor: pointer; }
+.controls button:hover, .more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.position { min-width: 52px; font-size: 12px; }
+.more { display: inline-block; margin-top: 16px; color: #f0aeaa; font-size: 13px; text-underline-offset: 4px; }
+@media (min-width: 760px) { .section { padding: 92px 40px 74px; } .quote { min-height: 230px; } }

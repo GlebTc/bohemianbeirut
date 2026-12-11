@@ -1,0 +1,36 @@
+.header {
+  width: min(100% - 40px, 1240px);
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  width: clamp(126px, 27vw, 184px);
+}
+
+.brand img { display: block; width: 100%; height: auto; }
+.sectionLinks { display: none; align-items: center; gap: 24px; }
+.sectionLinks a { color: var(--green); font-size: 13px; text-decoration: none; }
+.sectionLinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.menuLink {
+  color: var(--green);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  padding: 12px 2px 12px 12px;
+}
+
+.menuLink span { color: var(--rose); margin-left: 3px; }
+.menuLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 760px) {
+  .header { min-height: 100px; }
+  .sectionLinks { display: flex; margin-left: auto; margin-right: 30px; }
+}

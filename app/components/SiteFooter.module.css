@@ -1,0 +1,7 @@
+.footer { padding: 44px 20px 18px; background: var(--green); color: var(--cream); font-size: 14px; }
+.columns { width: min(100%, 1100px); margin: auto; display: grid; grid-template-columns: 1fr; gap: 27px; }
+.columns h2 { margin: 0 0 10px; color: #f0aeaa; font-size: 12px; letter-spacing: .13em; text-transform: uppercase; }
+.columns p { margin: 0 0 12px; line-height: 1.65; }
+.columns a { display: block; width: fit-content; margin: 0 0 10px; color: var(--cream); text-underline-offset: 3px; }
+.base { width: min(100%, 1100px); margin: 30px auto 0; padding-top: 14px; border-top: 1px solid rgba(250,242,232,.28); display: flex; justify-content: space-between; gap: 16px; font-size: 11px; }
+@media (min-width: 760px) { .footer { padding: 55px 40px 18px; } .columns { grid-template-columns: 1fr 1fr 1fr; gap: 36px; } }
