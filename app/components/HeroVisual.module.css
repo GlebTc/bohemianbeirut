@@ -41,10 +41,11 @@
   background: transparent;
   cursor: pointer;
 }
-.dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(250, 242, 232, .76); transition: width 520ms ease, background-color 520ms ease; }
+.dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(250, 242, 232, .76); transition: width 260ms ease, background-color 260ms ease, transform 100ms ease; }
 .activeDot { width: 18px; background: var(--cream); }
-.sceneDot:hover .dot { background: #fff; }
+.sceneDot:active .dot { transform: scale(1.35); }
 .sceneDot:focus-visible { outline: 2px solid var(--cream); outline-offset: 1px; }
+@media (hover: hover) { .sceneDot:hover .dot { background: #fff; } }
 
 @media (prefers-reduced-motion: reduce) {
   .video, .fadeCover, .dot { transition: none; }

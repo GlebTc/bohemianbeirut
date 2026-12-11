@@ -20,7 +20,6 @@
   border-bottom: 2px solid transparent;
 }
 .activeChoice { border-color: var(--green); font-weight: 700; }
-.choice:hover { border-color: var(--rose); }
 
 .mobileNav {
   position: sticky;
@@ -40,7 +39,7 @@
 .mobileNav .choice, .mobileNav .activeChoice { min-height: 44px; padding-inline: 8px; font-size: 14px; }
 .jumpControl {
   position: relative;
-  min-height: 42px;
+  min-height: 44px;
   min-width: 0;
   max-width: 60%;
   display: flex;
@@ -54,7 +53,7 @@
 .jumpControl select {
   width: 110px;
   min-width: 0;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 20px 0 4px;
   appearance: none;
   border: 0;
@@ -95,8 +94,12 @@
 .wineSize { color: #625c61; font-size: 11px; }
 .winePrice .price { font-size: 14px; }
 .orderCall { padding: 21px 0 0; }
-.orderCall a { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--cream); background: var(--green); text-decoration: none; font-size: 14px; font-weight: 700; }
+.orderCall a { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding-inline: 16px; border: 1px solid var(--green); border-radius: 3px; color: var(--cream); background: var(--green); text-decoration: none; font-size: 14px; font-weight: 700; transition: background-color 160ms ease, border-color 160ms ease, transform 100ms ease; -webkit-tap-highlight-color: transparent; }
+.orderCall a:active { background: #31463f; transform: scale(.99); }
 .orderCall a span { color: #f0aeaa; }
+@media (hover: hover) { .choice:hover { border-color: var(--rose); } .orderCall a:hover { background: #31463f; } }
+.choice:active, .activeChoice:active { border-color: var(--rose); }
+.jumpControl select:active { background: rgba(63, 88, 80, .08); }
 
 @media (min-width: 760px) {
   .menuShell { padding-top: 11px; }
@@ -109,8 +112,8 @@
   .desktopIndex .choices { margin: -8px 0 20px -8px; }
   .desktopIndex .choices .choice, .desktopIndex .choices .activeChoice { padding-inline: 8px; font-size: 13px; }
   .desktopIndex nav { display: grid; gap: 2px; }
-  .desktopIndex nav a { min-height: 38px; display: flex; align-items: center; padding: 5px 8px; color: #625c61; border-left: 1px solid rgba(63, 88, 80, .2); font-size: 13px; text-decoration: none; }
-  .desktopIndex nav a:hover { color: var(--green); border-color: var(--rose); }
+  .desktopIndex nav a { min-height: 44px; display: flex; align-items: center; padding: 5px 8px; color: #625c61; border-left: 1px solid rgba(63, 88, 80, .2); font-size: 13px; text-decoration: none; }
+  @media (hover: hover) { .desktopIndex nav a:hover { color: var(--green); border-color: var(--rose); } }
   .section { scroll-margin-top: 24px; padding-top: 0; }
   .section + .section { margin-top: 35px; }
   .section h2 { font-size: 29px; }

@@ -1,11 +1,12 @@
 .hero {
   width: min(100% - 40px, 1600px);
   margin: 16px auto 0;
+  padding-bottom: 28px;
   display: grid;
   grid-template-columns: 1fr;
 }
 
-.heroCopy { padding: 22px 0 30px; }
+.heroCopy { padding: 22px 0 30px; text-align: center; }
 .eyebrow {
   margin: 0 0 13px;
   color: var(--rose);
@@ -26,7 +27,7 @@
 .hero h1 { font-size: clamp(56px, 15vw, 78px); line-height: .91; }
 .desktopBreak { display: none; }
 .descriptor { margin: 19px 0 25px; color: var(--plum); font-size: 16px; line-height: 1.5; }
-.actions { display: flex; gap: 10px; width: 100%; }
+.actions { display: flex; justify-content: center; gap: 10px; width: min(100%, 360px); margin-inline: auto; }
 .primaryButton, .secondaryButton {
   min-height: 48px;
   padding: 0 15px;
@@ -34,17 +35,19 @@
   align-items: center;
   justify-content: center;
   border: 1px solid var(--green);
-  border-radius: 2px;
+  border-radius: 3px;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
   flex: 1;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 100ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 .primaryButton { color: var(--cream); background: var(--green); }
-.primaryButton:hover { background: #31463f; }
 .secondaryButton { color: var(--green); background: transparent; }
-.secondaryButton:hover { background: rgba(63, 88, 80, .08); }
+.primaryButton:active { background: #31463f; transform: scale(.985); }
+.secondaryButton:active { background: rgba(63, 88, 80, .12); transform: scale(.985); }
 .photoFrame { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 50% 50% 0 0 / 20% 20% 0 0; }
 
 .tableMoment { min-height: 365px; position: relative; display: grid; place-items: center; overflow: hidden; isolation: isolate; }
@@ -59,36 +62,45 @@
 .aboutArt { width: min(65%, 290px); margin: 0 auto; }
 .aboutArt img { display: block; width: 100%; height: auto; }
 .aboutCopy { max-width: 580px; scroll-margin-top: 104px; }
+.aboutCopy .eyebrow, .aboutCopy h2 { text-align: center; }
 .aboutCopy h2, .cateringCopy h2, .spotsHead h2 { margin: 0; color: var(--green); font: 500 clamp(37px, 10vw, 56px)/1 var(--serif); letter-spacing: -.05em; }
 .aboutCopy > p:not(.eyebrow), .cateringCopy > p:not(.eyebrow) { color: var(--plum); font-size: 15px; line-height: 1.7; }
-.aboutCopy .textLink { display: inline-block; margin-top: 10px; color: var(--green); }
+.aboutCopy .textLink { display: inline-flex; min-height: 44px; align-items: center; margin-top: 10px; color: var(--green); }
+.textLink { text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 160ms ease; }
 .catering { display: grid; background: #f3e3d3; scroll-margin-top: 104px; }
 .cateringPhoto { min-height: 270px; background: linear-gradient(0deg, rgba(35,28,27,.08), rgba(35,28,27,.08)), url("/images/original/catering.jpg") center 52% / cover; }
 .cateringCopy { padding: 34px 24px 38px; scroll-margin-top: 104px; }
 .cateringCopy .eyebrow { margin-top: 0; }
+.cateringCopy .eyebrow, .cateringCopy h2 { text-align: center; }
 .cateringCopy h2 { font-size: clamp(37px, 9vw, 54px); }
 .prep { font-size: 14px !important; }
-.cateringCopy .primaryButton { margin-top: 15px; width: max-content; min-width: 230px; flex-direction: column; gap: 3px; padding-block: 10px; color: var(--cream); background: var(--green); text-decoration: none; }
+.cateringCopy .primaryButton { margin: 15px auto 0; width: max-content; min-width: 230px; flex-direction: column; gap: 3px; padding-block: 10px; color: var(--cream); background: var(--green); text-decoration: none; }
 .cateringCopy .primaryButton small { font-size: 12px; font-weight: 400; }
 .spots { padding: 56px 20px 65px; scroll-margin-top: 104px; }
 .spotsHead { width: min(100%, 1100px); margin: 0 auto 28px; }
+.spotsHead { text-align: center; }
 .spotsHead h2 { font-size: clamp(44px, 11vw, 64px); }
 .spotGrid { width: min(100%, 1100px); margin: auto; display: grid; grid-template-columns: 1fr; gap: 34px; }
 .spot { min-width: 0; display: grid; grid-template-rows: auto auto; align-content: start; gap: 14px; }
 .poster { width: 100%; aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; background: #eee4d9; }
 .poster img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.spotCaption { text-align: left; }
+.spotCaption { text-align: center; }
 .spot h3 { margin: 0 0 8px; color: var(--green); font: 500 27px/1.05 var(--serif); }
 .spot p { margin: 0 0 12px; font-size: 15px; line-height: 1.55; }
-.spot a { color: var(--green); font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+.spot a { min-height: 44px; display: inline-flex; align-items: center; color: var(--green); font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+@media (hover: hover) {
+  .primaryButton:hover { background: #31463f; }
+  .secondaryButton:hover { color: #31463f; background: rgba(63, 88, 80, .08); }
+  .textLink:hover, .spot a:hover { color: #273d35; text-decoration-thickness: 2px; }
+}
 
 @media (min-width: 760px) {
-  .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, calc(100svh - 100px)); margin-top: 0; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
-  .heroCopy { padding: 50px 0; }
+  .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, calc(100svh - 100px)); margin: 0 auto; padding-bottom: 30px; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
+  .heroCopy { padding: 50px 0; text-align: left; }
   .hero h1 { font-size: clamp(68px, 7vw, 104px); }
   .desktopBreak { display: block; }
   .descriptor { font-size: 18px; margin: 24px 0 31px; }
-  .actions { max-width: 340px; gap: 12px; }
+  .actions { max-width: 340px; margin-inline: 0; justify-content: flex-start; gap: 12px; }
   .primaryButton, .secondaryButton { flex: initial; padding-inline: 21px; }
   .photoFrame { aspect-ratio: 1 / 1.08; border-radius: 50% 50% 0 0 / 18% 18% 0 0; }
   .tableMoment { min-height: 430px; }
@@ -97,12 +109,15 @@
   .about { padding: 0 max(40px, calc((100vw - 1320px) / 2)) 90px; grid-template-columns: .9fr 1.1fr; gap: 65px; }
   .about .tableMoment { grid-column: 1 / -1; width: calc(100% + 2 * max(40px, (100vw - 1320px) / 2)); margin: 0 calc(-1 * max(40px, (100vw - 1320px) / 2)) 15px; }
   .aboutArt { width: 100%; max-width: 430px; }
+  .aboutCopy .eyebrow, .aboutCopy h2, .cateringCopy .eyebrow, .cateringCopy h2, .spotsHead { text-align: left; }
   .catering { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .cateringPhoto { min-height: 500px; }
   .cateringCopy { padding: 62px clamp(32px, 7vw, 100px); align-self: center; }
+  .cateringCopy .primaryButton { margin-left: 0; }
   .spots { padding-inline: max(40px, calc((100vw - 1320px) / 2)); }
   .spotsHead, .spotGrid { width: 100%; }
   .spotGrid { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .spotCaption { text-align: left; }
 }
 
 @media (max-width: 380px) {
@@ -112,4 +127,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tableMoment h2 { animation: none; }
+  .primaryButton, .secondaryButton, .textLink { transition: none; }
 }

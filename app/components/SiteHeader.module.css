@@ -15,10 +15,12 @@
 
 .brand img { display: block; width: 100%; height: auto; }
 .sectionLinks { display: none; align-items: center; gap: 24px; }
-.sectionLinks a { color: var(--green); font-size: 13px; text-decoration: none; }
-.sectionLinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sectionLinks a { min-height: 44px; display: inline-flex; align-items: center; color: var(--green); font-size: 13px; text-decoration: none; }
 
 .menuLink {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   color: var(--green);
   text-decoration: none;
   font-size: 15px;
@@ -28,7 +30,7 @@
 }
 
 .menuLink span { color: var(--rose); margin-left: 3px; }
-.menuLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .sectionLinks a:hover, .menuLink:hover { color: #273d35; text-decoration: underline; text-underline-offset: 4px; } }
 
 @media (min-width: 760px) {
   .header { min-height: 100px; }
