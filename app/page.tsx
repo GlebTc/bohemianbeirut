@@ -24,27 +24,6 @@ export default function Home() {
           <HeroVisual />
         </div>
       </section>
-      <section className={styles.visit} aria-labelledby="visit-title">
-        <div className={styles.visitHeading}>
-          <p className={styles.eyebrow}>Come as you are</p>
-          <h2 id="visit-title">Break bread<br />with us</h2>
-        </div>
-        <div className={styles.visitDetails}>
-          <div className={styles.detailBlock}>
-            <h3>Find us</h3>
-            <address>{restaurant.address}<br />{restaurant.locality}</address>
-            <a className={styles.textLink} href={restaurant.directions} target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
-          </div>
-          <div className={styles.detailBlock}>
-            <h3>Hours</h3>
-            {restaurant.hours.map((row) => <p key={row.days}>{row.days}<br />{row.times}</p>)}
-          </div>
-          <div className={styles.detailBlock}>
-            <h3>Call</h3>
-            <a className={styles.phone} href={restaurant.phoneLink}>{restaurant.phone}</a>
-          </div>
-        </div>
-      </section>
       <section className={styles.about} aria-labelledby="about-title">
         <div className={styles.tableMoment} aria-label="This might get personal">
           <Image className={styles.tablePhoto} src="/images/hero.jpg" alt="Friends reaching to share a Lebanese meal" fill sizes="100vw" loading="lazy" />
@@ -60,7 +39,7 @@ export default function Home() {
           <h2 id="about-title">The people behind Bohemian Beirut</h2>
           <p>Founded by Maro Al Chamaa and Afsan Ehsani, Bohemian Beirut grew from a love of bringing people together around food.</p>
           <p>With honest hospitality and a true sense of community, they created a place for Dundas and the wider region to gather, slow down, and savour life together.</p>
-          <a className={styles.textLink} href="#visit-title">Visit us in Dundas <span aria-hidden="true">↗</span></a>
+          <a className={styles.textLink} href="#visit">Visit us in Dundas <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section className={styles.catering} aria-labelledby="catering-title">
