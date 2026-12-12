@@ -1,9 +1,9 @@
 import Link from "next/link";
 import styles from "./SiteHeader.module.css";
 
-export default function SiteHeader() {
+export default function SiteHeader({ home = false }: { home?: boolean }) {
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${home ? styles.homeHeader : ""}`}>
       <Link className={styles.brand} href="/" aria-label="Bohemian Beirut home">
         {/* The supplied wordmark is the restaurant’s original brand artwork. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -122,6 +122,14 @@ export default function HeroVisual() {
       )}
       <div className={`${styles.fadeCover} ${isFading ? styles.fadeCoverVisible : ""}`} aria-hidden="true" />
       <nav className={styles.sceneNavigation} aria-label="Hero scenes">
+        <button
+          className={styles.sceneArrow}
+          type="button"
+          onClick={() => navigateToScene((activeScene - 1 + SCENES.length) % SCENES.length)}
+          aria-label={`Show previous scene: ${SCENES[(activeScene - 1 + SCENES.length) % SCENES.length].label}`}
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
         {SCENES.map((scene, index) => (
           <button
             className={styles.sceneDot}
@@ -134,6 +142,14 @@ export default function HeroVisual() {
             <span className={`${styles.dot} ${activeScene === index ? styles.activeDot : ""}`} aria-hidden="true" />
           </button>
         ))}
+        <button
+          className={styles.sceneArrow}
+          type="button"
+          onClick={() => navigateToScene((activeScene + 1) % SCENES.length)}
+          aria-label={`Show next scene: ${SCENES[(activeScene + 1) % SCENES.length].label}`}
+        >
+          <span aria-hidden="true">›</span>
+        </button>
       </nav>
     </div>
   );

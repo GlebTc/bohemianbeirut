@@ -4,6 +4,7 @@
   padding-bottom: 28px;
   display: grid;
   grid-template-columns: 1fr;
+  position: relative;
 }
 
 .heroCopy { padding: 22px 0 30px; text-align: center; }
@@ -25,6 +26,7 @@
 }
 
 .hero h1 { font-size: clamp(56px, 15vw, 78px); line-height: .91; }
+.hero h1 span { display: block; }
 .desktopBreak { display: none; }
 .descriptor { margin: 19px 0 25px; color: var(--plum); font-size: 16px; line-height: 1.5; }
 .actions { display: flex; justify-content: center; gap: 10px; width: min(100%, 360px); margin-inline: auto; }
@@ -98,6 +100,7 @@
   .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, calc(100svh - 100px)); margin: 0 auto; padding-bottom: 30px; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
   .heroCopy { padding: 50px 0; text-align: left; }
   .hero h1 { font-size: clamp(68px, 7vw, 104px); }
+  .hero h1 span { display: inline; }
   .desktopBreak { display: block; }
   .descriptor { font-size: 18px; margin: 24px 0 31px; }
   .actions { max-width: 340px; margin-inline: 0; justify-content: flex-start; gap: 12px; }
@@ -123,6 +126,55 @@
 @media (max-width: 380px) {
   .hero h1 { font-size: 56px; }
   .primaryButton, .secondaryButton { padding-inline: 11px; font-size: 13px; }
+}
+
+@media (max-width: 759px) {
+  .hero {
+    width: calc(100% - 32px);
+    margin: 14px auto 0;
+    padding: 0 0 28px;
+    min-height: calc(100svh - 100px);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .heroCopy { display: contents; }
+  .hero h1 {
+    position: absolute;
+    z-index: 4;
+    top: 24px;
+    left: 0;
+    width: 100%;
+    color: var(--cream);
+    font-size: clamp(54px, 16vw, 64px);
+    line-height: .84;
+    letter-spacing: -.06em;
+    text-align: center;
+    text-shadow: 0 2px 16px rgba(27, 28, 25, .2);
+    pointer-events: none;
+  }
+  .photoFrame {
+    order: 1;
+    flex: none;
+    aspect-ratio: .91 / 1;
+    border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+  }
+  .photoFrame::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(25, 28, 25, .42), rgba(25, 28, 25, .14) 44%, transparent 72%);
+  }
+  .actions {
+    order: 2;
+    width: 100%;
+    margin: 10px 0 0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .primaryButton, .secondaryButton { min-height: 50px; flex: 1 1 145px; font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
