@@ -5,13 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./HeroVisual.module.css";
 import { CAROUSEL_INTERVAL_MS } from "./carousel-config";
 
-const SCENES = [
-  { time: 0, label: "A table to share" },
-  { time: 3.8, label: "The dining room" },
-  { time: 6, label: "Around the table" },
-  { time: 10, label: "A taste of Beirut" },
-  { time: 14, label: "Made to share" },
-];
+const SCENE_TIMES = [0, 3.8, 6, 10, 14];
 
 export default function HeroVisual() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -48,7 +42,7 @@ export default function HeroVisual() {
   }, [shouldLoadVideo]);
 
   const navigateToScene = useCallback((index: number) => {
-    const scene = SCENES[index];
+    const sceneTime = SCENE_TIMES[index];
     const video = videoRef.current;
     activeSceneRef.current = index;
     pendingSceneRef.current = index;
@@ -62,7 +56,7 @@ export default function HeroVisual() {
     if (video && video.readyState >= 1) {
       video.pause();
       transitionTimerRef.current = window.setTimeout(() => {
-        video.currentTime = scene.time;
+        video.currentTime = sceneTime;
         pendingSceneRef.current = null;
         revealTimerRef.current = window.setTimeout(() => setIsFading(false), 260);
       }, 180);
@@ -74,7 +68,7 @@ export default function HeroVisual() {
   useEffect(() => {
     if (!shouldLoadVideo) return;
     const rotationTimer = window.setTimeout(() => {
-      navigateToScene((activeSceneRef.current + 1) % SCENES.length);
+      navigateToScene((activeSceneRef.current + 1) % SCENE_TIMES.length);
     }, CAROUSEL_INTERVAL_MS);
     return () => window.clearTimeout(rotationTimer);
   }, [activeScene, navigateToScene, shouldLoadVideo]);
@@ -108,7 +102,7 @@ export default function HeroVisual() {
             event.currentTarget.pause();
             const pendingScene = pendingSceneRef.current;
             if (pendingScene !== null) {
-              event.currentTarget.currentTime = SCENES[pendingScene].time;
+              event.currentTarget.currentTime = SCENE_TIMES[pendingScene];
               pendingSceneRef.current = null;
             }
           }}
@@ -121,36 +115,6 @@ export default function HeroVisual() {
         />
       )}
       <div className={`${styles.fadeCover} ${isFading ? styles.fadeCoverVisible : ""}`} aria-hidden="true" />
-      <nav className={styles.sceneNavigation} aria-label="Hero scenes">
-        <button
-          className={styles.sceneArrow}
-          type="button"
-          onClick={() => navigateToScene((activeScene - 1 + SCENES.length) % SCENES.length)}
-          aria-label={`Show previous scene: ${SCENES[(activeScene - 1 + SCENES.length) % SCENES.length].label}`}
-        >
-          <span aria-hidden="true">‹</span>
-        </button>
-        {SCENES.map((scene, index) => (
-          <button
-            className={styles.sceneDot}
-            type="button"
-            key={scene.label}
-            onClick={() => navigateToScene(index)}
-            aria-label={`Show scene ${index + 1}: ${scene.label}`}
-            aria-current={activeScene === index ? "true" : undefined}
-          >
-            <span className={`${styles.dot} ${activeScene === index ? styles.activeDot : ""}`} aria-hidden="true" />
-          </button>
-        ))}
-        <button
-          className={styles.sceneArrow}
-          type="button"
-          onClick={() => navigateToScene((activeScene + 1) % SCENES.length)}
-          aria-label={`Show next scene: ${SCENES[(activeScene + 1) % SCENES.length].label}`}
-        >
-          <span aria-hidden="true">›</span>
-        </button>
-      </nav>
     </div>
   );
 }

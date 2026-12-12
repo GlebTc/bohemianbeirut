@@ -12,7 +12,9 @@ export default function Home() {
       <SiteHeader home />
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
+          <p className={styles.heroEyebrow}>Lebanese food <span>·</span> Dundas, Ontario</p>
           <h1 id="hero-title"><span>Never</span>{" "}<span>Leave</span>{" "}<span>Empty</span></h1>
+          <p className={styles.descriptor}>Made for sharing, with a place at the table for everyone.</p>
           <div className={styles.actions}>
             <Link className={styles.primaryButton} href="/menu">View menu</Link>
             <a className={styles.secondaryButton} href="tel:+19056275745">Call to order</a>
