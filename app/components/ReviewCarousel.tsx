@@ -20,6 +20,7 @@ export default function ReviewCarousel() {
     const track = trackRef.current;
     if (!track || next === index) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setIndex(next);
     track.scrollTo({ left: next * track.clientWidth, behavior: reducedMotion ? "instant" : "smooth" });
   };
 
@@ -46,15 +47,15 @@ export default function ReviewCarousel() {
         </figure>)}
       </div>
       <div className={styles.controls} role="group" aria-label="Testimonial navigation">
-        <button className={styles.arrow} onClick={() => move(-1)} aria-label="Previous guest review" disabled={index === 0}>
+        <button className={`${styles.arrow} iconControl`} type="button" onClick={() => move(-1)} aria-label="Previous guest review" disabled={index === 0}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>
         </button>
         <span className={styles.position} aria-live="polite">{index + 1} of {reviews.length}</span>
-        <button className={styles.arrow} onClick={() => move(1)} aria-label="Next guest review" disabled={index === reviews.length - 1}>
+        <button className={`${styles.arrow} iconControl`} type="button" onClick={() => move(1)} aria-label="Next guest review" disabled={index === reviews.length - 1}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg>
         </button>
       </div>
-      <a className={styles.more} href="https://maps.app.goo.gl/6M2wootsJhkGx4HP8" target="_blank" rel="noreferrer">Read more reviews ↗</a>
+      <a className={styles.more} href="https://maps.app.goo.gl/6M2wootsJhkGx4HP8" target="_blank" rel="noreferrer">Read more reviews <span aria-hidden="true">↗</span></a>
     </div>
   </section>;
 }

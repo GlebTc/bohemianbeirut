@@ -12,7 +12,7 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
       <nav className={styles.sectionLinks} aria-label="Explore the restaurant">
         <Link href="/#about">About</Link><Link href="/#catering">Catering</Link><Link href="/#other-spots">Other spots</Link>
       </nav>
-      <Link className={styles.menuLink} href="/menu">Menu <span aria-hidden="true">↗</span></Link>
+      <Link className={styles.menuLink} href="/menu">Menu</Link>
     </header>
   );
 }

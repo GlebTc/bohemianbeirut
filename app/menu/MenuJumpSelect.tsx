@@ -13,7 +13,11 @@ export default function MenuJumpSelect({ sections }: Props) {
         defaultValue=""
         onChange={(event) => {
           const id = event.currentTarget.value;
-          document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+          const section = document.getElementById(id);
+          if (!section) return;
+          window.history.pushState(null, "", `#${id}`);
+          const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+          section.scrollIntoView({ behavior, block: "start" });
         }}
       >
         <option value="" disabled>Section</option>

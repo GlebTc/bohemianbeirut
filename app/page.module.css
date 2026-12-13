@@ -31,26 +31,6 @@
 .desktopBreak { display: none; }
 .descriptor { margin: 19px 0 25px; color: var(--plum); font-size: 16px; line-height: 1.5; }
 .actions { display: flex; justify-content: center; gap: 10px; width: min(100%, 360px); margin-inline: auto; }
-.primaryButton, .secondaryButton {
-  min-height: 48px;
-  padding: 0 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--green);
-  border-radius: 3px;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  flex: 1;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 100ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.primaryButton { color: var(--cream); background: var(--green); }
-.secondaryButton { color: var(--green); background: transparent; }
-.primaryButton:active { background: #31463f; transform: scale(.985); }
-.secondaryButton:active { background: rgba(63, 88, 80, .12); transform: scale(.985); }
 .photoFrame { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 50% 50% 0 0 / 20% 20% 0 0; }
 
 .tableMoment { min-height: 365px; position: relative; display: grid; place-items: center; overflow: hidden; isolation: isolate; }
@@ -77,8 +57,9 @@
 .cateringCopy .eyebrow, .cateringCopy h2 { text-align: center; }
 .cateringCopy h2 { font-size: clamp(37px, 9vw, 54px); }
 .prep { font-size: 14px !important; }
-.cateringCopy .primaryButton { margin: 15px auto 0; width: max-content; min-width: 230px; flex-direction: column; gap: 3px; padding-block: 10px; color: var(--cream); background: var(--green); text-decoration: none; }
-.cateringCopy .primaryButton small { font-size: 12px; font-weight: 400; }
+.cateringActions { width: max-content; max-width: 100%; margin: 18px auto 0; display: grid; justify-items: center; gap: 6px; }
+.cateringActions .action { max-width: 100%; }
+.phoneNumber { color: var(--plum); font-size: 15px; font-variant-numeric: tabular-nums; line-height: 1.45; }
 .spots { padding: 56px 20px 65px; scroll-margin-top: 104px; }
 .spotsHead { width: min(100%, 1100px); margin: 0 auto 28px; }
 .spotsHead { text-align: center; }
@@ -92,8 +73,6 @@
 .spot p { margin: 0 0 12px; font-size: 15px; line-height: 1.55; }
 .spot a { min-height: 44px; display: inline-flex; align-items: center; color: var(--green); font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
 @media (hover: hover) {
-  .primaryButton:hover { background: #31463f; }
-  .secondaryButton:hover { color: #31463f; background: rgba(63, 88, 80, .08); }
   .textLink:hover, .spot a:hover { color: #273d35; text-decoration-thickness: 2px; }
 }
 
@@ -122,7 +101,7 @@
   .desktopBreak { display: block; }
   .descriptor { max-width: 410px; margin: 23px 0 30px; color: #554d58; font-size: 17px; line-height: 1.6; }
   .actions { max-width: 340px; margin-inline: 0; justify-content: flex-start; gap: 12px; }
-  .primaryButton, .secondaryButton { flex: initial; padding-inline: 21px; }
+  .actions > .action { flex: initial; }
   .photoFrame { aspect-ratio: 1 / 1.08; border-radius: 50% 50% 0 0 / 18% 18% 0 0; box-shadow: 0 24px 60px rgba(45, 46, 38, .16); }
   .tableMoment { min-height: 430px; }
   .tablePhoto { object-position: 50% 53%; }
@@ -134,7 +113,7 @@
   .catering { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .cateringPhoto { min-height: 500px; }
   .cateringCopy { padding: 62px clamp(32px, 7vw, 100px); align-self: center; }
-  .cateringCopy .primaryButton { margin-left: 0; }
+  .cateringActions { justify-items: start; margin-left: 0; }
   .spots { padding-inline: max(40px, calc((100vw - 1320px) / 2)); }
   .spotsHead, .spotGrid { width: 100%; }
   .spotGrid { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -143,7 +122,6 @@
 
 @media (max-width: 380px) {
   .hero h1 { font-size: 56px; }
-  .primaryButton, .secondaryButton { padding-inline: 11px; font-size: 13px; }
 }
 
 @media (max-width: 759px) {
@@ -193,10 +171,10 @@
     gap: 10px;
     flex-wrap: wrap;
   }
-  .primaryButton, .secondaryButton { min-height: 50px; flex: 1 1 145px; font-size: 14px; }
+  .actions > .action { min-height: 50px; flex: 1 1 145px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tableMoment h2 { animation: none; }
-  .primaryButton, .secondaryButton, .textLink { transition: none; }
+  .textLink { transition: none; }
 }

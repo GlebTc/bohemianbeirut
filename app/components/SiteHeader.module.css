@@ -17,7 +17,7 @@
 
 .brand img { display: block; width: 100%; height: auto; }
 .sectionLinks { display: none; align-items: center; gap: 24px; }
-.sectionLinks a { min-height: 44px; display: inline-flex; align-items: center; color: var(--green); font-size: 13px; text-decoration: none; }
+.sectionLinks a { min-height: 44px; display: inline-flex; align-items: center; color: var(--green); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(63, 88, 80, .45); }
 
 .menuLink {
   min-height: 44px;
@@ -29,9 +29,10 @@
   font-weight: 600;
   letter-spacing: .025em;
   padding: 12px 2px 12px 12px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
-
-.menuLink span { color: var(--rose); margin-left: 3px; }
 @media (hover: hover) { .sectionLinks a:hover, .menuLink:hover { color: #273d35; text-decoration: underline; text-underline-offset: 4px; } }
 
 @media (min-width: 760px) {

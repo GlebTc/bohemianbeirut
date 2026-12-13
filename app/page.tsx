@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import HeroVisual from "./components/HeroVisual";
+import PhoneIcon from "./components/PhoneIcon";
 import SiteHeader from "./components/SiteHeader";
 import ReviewCarousel from "./components/ReviewCarousel";
 import { restaurant } from "./site-info";
@@ -16,8 +17,8 @@ export default function Home() {
           <h1 id="hero-title"><span>Never</span>{" "}<span>Leave</span>{" "}<span>Empty</span></h1>
           <p className={styles.descriptor}>Made for sharing, with a place at the table for everyone.</p>
           <div className={styles.actions}>
-            <Link className={styles.primaryButton} href="/menu">View menu</Link>
-            <a className={styles.secondaryButton} href="tel:+19056275745">Call to order</a>
+            <Link className="action actionPrimary" href="/menu">View menu</Link>
+            <a className="action actionSecondary" href={restaurant.phoneLink}>Call to order</a>
           </div>
         </div>
         <div className={styles.photoFrame}>
@@ -39,7 +40,7 @@ export default function Home() {
           <h2 id="about-title">The people behind Bohemian Beirut</h2>
           <p>Founded by Maro Al Chamaa and Afsan Ehsani, Bohemian Beirut grew from a love of bringing people together around food.</p>
           <p>With honest hospitality and a true sense of community, they created a place for Dundas and the wider region to gather, slow down, and savour life together.</p>
-          <a className={styles.textLink} href="#visit">Visit us in Dundas <span aria-hidden="true">↗</span></a>
+          <a className={styles.textLink} href="#visit">Visit us in Dundas</a>
         </div>
       </section>
       <section className={styles.catering} aria-labelledby="catering-title">
@@ -49,7 +50,10 @@ export default function Home() {
           <h2 id="catering-title">Want to bring B.B. to you?</h2>
           <p>Our approach to catering is personal. Tell us about your gathering and what matters to you, and we’ll talk through the food together.</p>
           <p className={styles.prep}>When you call, tell us your date, guest count, and any dietary preferences.</p>
-          <a className={styles.primaryButton} href={restaurant.phoneLink}>Call about catering <span aria-hidden="true">↗</span><small>{restaurant.phone}</small></a>
+          <div className={styles.cateringActions}>
+            <a className="action actionPrimary" href={restaurant.phoneLink}><PhoneIcon /><span>Call about catering</span></a>
+            <span className={styles.phoneNumber}>{restaurant.phone}</span>
+          </div>
         </div>
       </section>
       <ReviewCarousel />
@@ -58,11 +62,11 @@ export default function Home() {
         <div className={styles.spotGrid}>
           <article className={styles.spot}>
             <div className={styles.poster}><Image src="/images/original/maros-bistro.jpg" alt="Maro’s Bistro poster" width={800} height={800} loading="lazy" /></div>
-            <div className={styles.spotCaption}><h3>Maro’s Bistro</h3><p>135 Kerr St<br />Oakville, Ontario</p><a href="https://www.marosbistro.com/" target="_blank" rel="noreferrer">Explore Maro’s Bistro ↗</a></div>
+            <div className={styles.spotCaption}><h3>Maro’s Bistro</h3><p>135 Kerr St<br />Oakville, Ontario</p><a href="https://www.marosbistro.com/" target="_blank" rel="noreferrer">Explore Maro’s Bistro <span aria-hidden="true">↗</span></a></div>
           </article>
           <article className={styles.spot}>
             <div className={styles.poster}><Image src="/images/original/raz.jpg" alt="Raz restaurant poster" width={800} height={800} loading="lazy" /></div>
-            <div className={styles.spotCaption}><h3>Raz</h3><p>65 King St W<br />Dundas, Ontario</p><a href="https://razdundas.ca/" target="_blank" rel="noreferrer">Explore Raz ↗</a></div>
+            <div className={styles.spotCaption}><h3>Raz</h3><p>65 King St W<br />Dundas, Ontario</p><a href="https://razdundas.ca/" target="_blank" rel="noreferrer">Explore Raz <span aria-hidden="true">↗</span></a></div>
           </article>
         </div>
       </section>

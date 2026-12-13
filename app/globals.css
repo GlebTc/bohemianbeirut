@@ -10,9 +10,59 @@
 html { background: var(--cream); scroll-behavior: smooth; }
 body { margin: 0; background: var(--cream); color: var(--plum); font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-:is(a, button, select):focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; border-radius: 2px; }
+:is(a, button, select):focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 3px; }
 button, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 a:active { opacity: .72; }
+.action {
+  min-height: 48px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: 600 14px/1.35 Arial, Helvetica, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.actionPrimary { border-color: var(--green); color: var(--cream); background: var(--green); }
+.actionReverse { border-color: var(--cream); color: var(--green); background: var(--cream); }
+.actionSecondary { border-color: var(--green); color: var(--green); background: transparent; }
+.actionIcon { width: 18px; height: 18px; flex: 0 0 18px; }
+.iconControl {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.iconControl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.iconControl:disabled { opacity: .45; cursor: default; }
+@media (hover: hover) {
+  .actionPrimary:hover { border-color: #31463f; color: var(--cream); background: #31463f; }
+  .actionReverse:hover { border-color: #f0e3d7; color: #31463f; background: #f0e3d7; }
+  .actionSecondary:hover { color: #31463f; background: rgba(63, 88, 80, .08); }
+  .iconControl:not(:disabled):hover { background: rgba(250, 242, 232, .12); }
+}
+.action:active { opacity: 1; }
+.actionPrimary:active { border-color: #31463f; color: var(--cream); background: #31463f; }
+.actionReverse:active { border-color: #f0e3d7; color: #31463f; background: #f0e3d7; }
+.actionSecondary:active { color: #31463f; background: rgba(63, 88, 80, .14); }
+.iconControl:active:not(:disabled) { background: rgba(250, 242, 232, .2); }
 ::selection { background: var(--rose); color: var(--plum); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .action, .iconControl { transition: none; }
+}

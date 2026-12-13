@@ -8,13 +8,10 @@
 .slide blockquote { max-width: 27ch; margin: 0 auto; font-family: var(--serif); font-size: clamp(25px, 4.2vw, 43px); line-height: 1.25; }
 .slide figcaption { margin-top: 19px; color: #f0aeaa; font-size: 14px; }
 .controls { min-height: 48px; margin-top: 14px; display: flex; justify-content: center; align-items: center; gap: 22px; }
-.arrow { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(250,242,232,.55); border-radius: 50%; color: var(--cream); background: transparent; cursor: pointer; transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; -webkit-tap-highlight-color: transparent; }
-.arrow svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.arrow:disabled { color: rgba(250,242,232,.42); border-color: rgba(250,242,232,.25); cursor: default; }
+.arrow { color: var(--cream); border-color: rgba(250,242,232,.55); }
 .position { min-width: 52px; color: rgba(250,242,232,.82); font-size: 13px; font-variant-numeric: tabular-nums; }
 .more { display: inline-block; min-height: 44px; padding-top: 13px; color: #f0aeaa; font-size: 13px; text-underline-offset: 4px; }
-@media (hover: hover) { .arrow:not(:disabled):hover { color: var(--plum); background: var(--cream); border-color: var(--cream); } .more:hover { color: var(--cream); text-decoration: underline; } }
-.arrow:active:not(:disabled) { color: var(--plum); background: #f0aeaa; border-color: #f0aeaa; }
-.arrow:focus-visible, .more:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+@media (hover: hover) { .more:hover { color: var(--cream); text-decoration: underline; } }
+.arrow:focus-visible, .more:focus-visible { outline: 3px solid #f0aeaa; outline-offset: 3px; }
 @media (min-width: 760px) { .section { padding: 82px 40px 70px; } .track, .slide { min-height: 280px; } }
-@media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
