@@ -47,6 +47,7 @@
 
 @media (max-width: 759px) {
   .header { position: relative; }
+  .header:not(.homeHeader) { margin-top: calc(56px + env(safe-area-inset-top, 0px)); }
   .homeHeader { width: 100%; min-height: 100px; padding: 12px 16px 8px; justify-content: center; }
   .homeHeader .brand { width: min(76vw, 290px); }
   .homeHeader .sectionLinks, .header .menuLink { display: none; }

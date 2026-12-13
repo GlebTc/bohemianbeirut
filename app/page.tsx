@@ -17,7 +17,8 @@ export default function Home() {
           <h1 id="hero-title"><span>Never</span>{" "}<span>Leave</span>{" "}<span>Empty</span></h1>
           <p className={styles.descriptor}>Made for sharing, with a place at the table for everyone.</p>
           <div className={styles.actions}>
-            <Link className="action actionPrimary" href="/menu">View menu</Link>
+            <Link className="action actionPrimary" href="/menu">Menu</Link>
+            <a className="action actionSecondary" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut"><PhoneIcon /><span>Call</span></a>
           </div>
         </div>
         <div className={styles.photoFrame}>

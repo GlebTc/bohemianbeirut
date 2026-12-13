@@ -101,7 +101,7 @@
   .desktopBreak { display: block; }
   .descriptor { max-width: 410px; margin: 23px 0 30px; color: #554d58; font-size: 17px; line-height: 1.6; }
   .actions { max-width: 340px; margin-inline: 0; justify-content: flex-start; gap: 12px; }
-  .actions > .action { flex: initial; }
+  .actions > :global(.action) { flex: initial; }
   .photoFrame { aspect-ratio: 1 / 1.08; border-radius: 50% 50% 0 0 / 18% 18% 0 0; box-shadow: 0 24px 60px rgba(45, 46, 38, .16); }
   .tableMoment { min-height: 430px; }
   .tablePhoto { object-position: 50% 53%; }
@@ -166,12 +166,19 @@
   .heroEyebrow, .hero .descriptor { display: none; }
   .actions {
     order: 2;
-    width: max-content;
-    max-width: 100%;
+    align-self: center;
+    width: min(calc(100vw - 32px), 360px);
+    max-width: none;
     margin: 10px auto 0;
     gap: 10px;
   }
-  .actions > .action { min-height: 50px; flex: initial; }
+  .actions > :global(.action) {
+    width: calc((min(100vw - 32px, 360px) - 10px) / 2);
+    min-width: 0;
+    min-height: 50px;
+    flex: 0 0 calc((min(100vw - 32px, 360px) - 10px) / 2);
+    padding-inline: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
