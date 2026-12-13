@@ -1,0 +1,91 @@
+.mobileBar, .explorePanel { display: none; }
+
+@media (max-width: 759px) {
+  .mobileBar {
+    position: fixed;
+    z-index: 100;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: calc(60px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid rgba(63, 88, 80, .18);
+    background: var(--cream);
+    box-shadow: 0 -5px 18px rgba(42, 39, 35, .06);
+  }
+  .exploreButton, .foodLink {
+    min-width: 0;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 5px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--green);
+    background: transparent;
+    font: 600 14px/1.2 Arial, Helvetica, sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .foodLink { text-decoration: underline; text-decoration-color: rgba(63, 88, 80, .42); text-underline-offset: 4px; }
+  .foodLinkActive { border-color: rgba(63, 88, 80, .24); background: rgba(63, 88, 80, .08); text-decoration-thickness: 2px; }
+  .chevron, .chevronOpen { width: 13px; height: 13px; flex: 0 0 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .chevronOpen { transform: rotate(180deg); }
+  .mobileBar > :global(.action) { width: 100%; min-height: 48px; padding-inline: 10px; }
+  .mobileBar > :global(.action) :global(.actionIcon) { width: 16px; height: 16px; flex-basis: 16px; }
+  .explorePanel {
+    position: fixed;
+    z-index: 99;
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    padding: 9px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    border: 1px solid rgba(63, 88, 80, .2);
+    border-radius: 8px;
+    background: var(--cream);
+    box-shadow: 0 8px 28px rgba(36, 32, 28, .18);
+  }
+  .explorePanel[hidden] { display: none; }
+  .explorePanel a {
+    min-width: 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 4px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .explorePanel a:active, .foodLink:active, .exploreButton:active { background: rgba(63, 88, 80, .1); }
+  @media (hover: hover) {
+    .explorePanel a:hover, .foodLink:hover { background: rgba(63, 88, 80, .08); }
+    .exploreButton:hover { border-color: rgba(63, 88, 80, .22); }
+  }
+}
+
+@media (max-width: 260px) {
+  .mobileBar { grid-template-columns: .98fr 1.15fr .87fr; gap: 2px; padding-inline: 4px; }
+  .exploreButton, .foodLink { gap: 2px; padding-inline: 2px; font-size: 11px; }
+  .chevron, .chevronOpen { width: 11px; height: 11px; flex-basis: 11px; }
+  .mobileBar > :global(.action) { gap: 4px; padding-inline: 3px; font-size: 12px; }
+  .mobileBar > :global(.action) :global(.actionIcon) { width: 14px; height: 14px; flex-basis: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevronOpen { transform: none; }
+}

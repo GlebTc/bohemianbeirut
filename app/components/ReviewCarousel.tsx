@@ -24,7 +24,7 @@ export default function ReviewCarousel() {
     track.scrollTo({ left: next * track.clientWidth, behavior: reducedMotion ? "instant" : "smooth" });
   };
 
-  return <section className={styles.section} aria-labelledby="reviews-title" aria-roledescription="carousel">
+  return <section className={styles.section} id="guest-reviews" aria-labelledby="reviews-title" aria-roledescription="carousel">
     <div className={styles.inner}>
       <p className={styles.kicker} id="reviews-title">Kind words from our table</p>
       <Image className={styles.flower} src="/images/original/star.svg" alt="" width={31} height={31} />

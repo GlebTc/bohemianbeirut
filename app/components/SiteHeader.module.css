@@ -1,10 +1,14 @@
 .header {
-  width: min(100% - 40px, 1600px);
+  position: sticky;
+  z-index: 80;
+  top: 0;
+  width: 100%;
   min-height: 82px;
-  margin: 0 auto;
+  padding-inline: max(20px, calc((100vw - 1600px) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: var(--cream);
 }
 
 .homeHeader { background: var(--cream); }
@@ -33,6 +37,7 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
+.headerCall { min-height: 48px; margin-left: 10px; flex: 0 0 auto; }
 @media (hover: hover) { .sectionLinks a:hover, .menuLink:hover { color: #273d35; text-decoration: underline; text-underline-offset: 4px; } }
 
 @media (min-width: 760px) {
@@ -41,7 +46,9 @@
 }
 
 @media (max-width: 759px) {
+  .header { position: relative; }
   .homeHeader { width: 100%; min-height: 100px; padding: 12px 16px 8px; justify-content: center; }
   .homeHeader .brand { width: min(76vw, 290px); }
-  .homeHeader .sectionLinks, .homeHeader .menuLink { display: none; }
+  .homeHeader .sectionLinks, .header .menuLink { display: none; }
+  .headerCall { display: none; }
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import MenuJumpSelect from "./MenuJumpSelect";
 import PhoneIcon from "../components/PhoneIcon";
+import { restaurant } from "../site-info";
 import { sectionsForView, type MenuItem, type MenuSection, type MenuView } from "./menu-data";
 import styles from "./menu.module.css";
 
@@ -46,7 +47,7 @@ function MenuContents({ sections }: { sections: MenuSection[] }) {
         {section.items.map((item) => <MenuItemRow item={item} key={item.name} />)}
       </section>
     ))}
-    <div className={styles.orderCall}><a className="action actionPrimary" href="tel:+19056275745"><PhoneIcon />Call to order</a></div>
+    <div className={styles.orderCall}><a className="action actionPrimary" href={restaurant.phoneLink}><PhoneIcon />Call to order</a></div>
   </div>;
 }
 

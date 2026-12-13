@@ -1,12 +1,14 @@
-.footer { padding: 44px 20px 18px; background: var(--green); color: var(--cream); font-size: 14px; }
-.columns { width: min(100%, 1100px); margin: auto; display: grid; grid-template-columns: 1fr; gap: 27px; }
+.footer { padding: 30px 20px 18px; background: var(--green); color: var(--cream); font-size: 14px; scroll-margin-top: 104px; }
+.columns { width: min(100%, 1100px); margin: auto; display: grid; grid-template-columns: 1fr; gap: 22px; text-align: left; }
 .columns h2 { margin: 0 0 10px; color: #f0aeaa; font-size: 12px; letter-spacing: .13em; text-transform: uppercase; }
-.columns p { margin: 0 0 12px; line-height: 1.65; }
+.columns p { margin: 0 0 8px; line-height: 1.55; }
 .columns a { min-height: 44px; display: flex; align-items: center; width: fit-content; margin: 0 0 4px; color: var(--cream); text-decoration: underline; text-underline-offset: 4px; transition: color 160ms ease; }
-.columns a:global(.actionReverse) { min-height: 48px; color: var(--green); text-decoration: none; }
-.columns a:global(.actionReverse):hover, .columns a:global(.actionReverse):active { color: #31463f; text-decoration: none; }
-.base { width: min(100%, 1100px); margin: 30px auto 0; padding-top: 14px; border-top: 1px solid rgba(250,242,232,.28); display: flex; justify-content: space-between; gap: 16px; font-size: 11px; }
-@media (min-width: 760px) { .footer { padding: 55px 40px 18px; } .columns { grid-template-columns: 1fr 1fr 1fr; gap: 36px; } }
-@media (hover: hover) { .columns a:hover:not(:global(.actionReverse)) { color: #f0aeaa; text-decoration: underline; } }
-.columns a:active:not(:global(.actionReverse)) { color: #f0aeaa; }
+.hours { display: grid; gap: 3px; }
+.columns .hoursRow { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; line-height: 1.5; }
+.columns .phoneNumber { margin-top: 7px; font-variant-numeric: tabular-nums; }
+.base { width: min(100%, 1100px); margin: 24px auto 0; padding-top: 14px; border-top: 1px solid rgba(250,242,232,.28); display: flex; justify-content: space-between; gap: 16px; font-size: 11px; }
+@media (min-width: 760px) { .footer { padding: 42px 40px 18px; scroll-margin-top: 116px; } .columns { grid-template-columns: 1fr 1fr 1fr; gap: 36px; } }
+@media (max-width: 759px) { .footer { padding-bottom: calc(18px + 64px + env(safe-area-inset-bottom, 0px)); } }
+@media (hover: hover) { .columns a:hover { color: #f0aeaa; text-decoration: underline; } }
+.columns a:active { color: #f0aeaa; }
 @media (prefers-reduced-motion: reduce) { .columns a { transition: none; } }

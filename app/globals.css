@@ -7,7 +7,7 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--cream); scroll-behavior: smooth; }
+html { background: var(--cream); scroll-behavior: smooth; scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 body { margin: 0; background: var(--cream); color: var(--plum); font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 :is(a, button, select):focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 3px; }

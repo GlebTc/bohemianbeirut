@@ -18,7 +18,6 @@ export default function Home() {
           <p className={styles.descriptor}>Made for sharing, with a place at the table for everyone.</p>
           <div className={styles.actions}>
             <Link className="action actionPrimary" href="/menu">View menu</Link>
-            <a className="action actionSecondary" href={restaurant.phoneLink}>Call to order</a>
           </div>
         </div>
         <div className={styles.photoFrame}>
@@ -52,7 +51,6 @@ export default function Home() {
           <p className={styles.prep}>When you call, tell us your date, guest count, and any dietary preferences.</p>
           <div className={styles.cateringActions}>
             <a className="action actionPrimary" href={restaurant.phoneLink}><PhoneIcon /><span>Call about catering</span></a>
-            <span className={styles.phoneNumber}>{restaurant.phone}</span>
           </div>
         </div>
       </section>
@@ -62,11 +60,11 @@ export default function Home() {
         <div className={styles.spotGrid}>
           <article className={styles.spot}>
             <div className={styles.poster}><Image src="/images/original/maros-bistro.jpg" alt="Maro’s Bistro poster" width={800} height={800} loading="lazy" /></div>
-            <div className={styles.spotCaption}><h3>Maro’s Bistro</h3><p>135 Kerr St<br />Oakville, Ontario</p><a href="https://www.marosbistro.com/" target="_blank" rel="noreferrer">Explore Maro’s Bistro <span aria-hidden="true">↗</span></a></div>
+            <div className={styles.spotCaption}><h3>Maro’s Bistro</h3><a className={styles.spotAddress} href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Maro’s Bistro, 135 Kerr St, Oakville, Ontario")}`} target="_blank" rel="noreferrer">135 Kerr St, Oakville, Ontario</a><a href="https://www.marosbistro.com/" target="_blank" rel="noreferrer">Explore Maro’s Bistro <span aria-hidden="true">↗</span></a></div>
           </article>
           <article className={styles.spot}>
             <div className={styles.poster}><Image src="/images/original/raz.jpg" alt="Raz restaurant poster" width={800} height={800} loading="lazy" /></div>
-            <div className={styles.spotCaption}><h3>Raz</h3><p>65 King St W<br />Dundas, Ontario</p><a href="https://razdundas.ca/" target="_blank" rel="noreferrer">Explore Raz <span aria-hidden="true">↗</span></a></div>
+            <div className={styles.spotCaption}><h3>Raz</h3><a className={styles.spotAddress} href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Raz, 65 King St W, Dundas, Ontario")}`} target="_blank" rel="noreferrer">65 King St W, Dundas, Ontario</a><a href="https://razdundas.ca/" target="_blank" rel="noreferrer">Explore Raz <span aria-hidden="true">↗</span></a></div>
           </article>
         </div>
       </section>

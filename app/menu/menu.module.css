@@ -108,13 +108,13 @@
   .intro > .choices { display: flex; }
   .mobileNav { display: none; }
   .menuLayout { grid-template-columns: 166px minmax(0, 650px); gap: clamp(36px, 6vw, 82px); align-items: start; }
-  .desktopIndex { position: sticky; top: 24px; display: block; padding-top: 0; }
+  .desktopIndex { position: sticky; top: 116px; display: block; padding-top: 0; }
   .desktopIndex .choices { margin: -8px 0 20px -8px; }
   .desktopIndex .choices .choice, .desktopIndex .choices .activeChoice { padding-inline: 8px; font-size: 13px; }
   .desktopIndex nav { display: grid; gap: 2px; }
   .desktopIndex nav a { min-height: 44px; display: flex; align-items: center; padding: 5px 8px; color: #625c61; border-left: 1px solid rgba(63, 88, 80, .2); font-size: 13px; text-decoration: none; }
   @media (hover: hover) { .desktopIndex nav a:hover { color: var(--green); border-color: var(--rose); } }
-  .section { scroll-margin-top: 24px; padding-top: 0; }
+  .section { scroll-margin-top: 116px; padding-top: 0; }
   .section + .section { margin-top: 35px; }
   .section h2 { font-size: 29px; }
   .item { padding: 17px 0 18px; }

@@ -50,16 +50,15 @@
 .aboutCopy > p:not(.eyebrow), .cateringCopy > p:not(.eyebrow) { color: var(--plum); font-size: 15px; line-height: 1.7; }
 .aboutCopy .textLink { display: inline-flex; min-height: 44px; align-items: center; margin-top: 10px; color: var(--green); }
 .textLink { text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 160ms ease; }
-.catering { display: grid; background: #f3e3d3; scroll-margin-top: 104px; }
+.catering { display: grid; grid-template-columns: minmax(0, 1fr); background: #f3e3d3; scroll-margin-top: 104px; }
+.cateringPhoto, .cateringCopy { min-width: 0; }
 .cateringPhoto { min-height: 270px; background: linear-gradient(0deg, rgba(35,28,27,.08), rgba(35,28,27,.08)), url("/images/original/catering.jpg") center 52% / cover; }
 .cateringCopy { padding: 34px 24px 38px; scroll-margin-top: 104px; }
 .cateringCopy .eyebrow { margin-top: 0; }
 .cateringCopy .eyebrow, .cateringCopy h2 { text-align: center; }
 .cateringCopy h2 { font-size: clamp(37px, 9vw, 54px); }
 .prep { font-size: 14px !important; }
-.cateringActions { width: max-content; max-width: 100%; margin: 18px auto 0; display: grid; justify-items: center; gap: 6px; }
-.cateringActions .action { max-width: 100%; }
-.phoneNumber { color: var(--plum); font-size: 15px; font-variant-numeric: tabular-nums; line-height: 1.45; }
+.cateringActions { width: max-content; max-width: 100%; margin: 18px auto 0; display: flex; justify-content: center; }
 .spots { padding: 56px 20px 65px; scroll-margin-top: 104px; }
 .spotsHead { width: min(100%, 1100px); margin: 0 auto 28px; }
 .spotsHead { text-align: center; }
@@ -72,6 +71,7 @@
 .spot h3 { margin: 0 0 8px; color: var(--green); font: 500 27px/1.05 var(--serif); }
 .spot p { margin: 0 0 12px; font-size: 15px; line-height: 1.55; }
 .spot a { min-height: 44px; display: inline-flex; align-items: center; color: var(--green); font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+.spot a.spotAddress { color: #625c61; font-size: 14px; font-weight: 400; line-height: 1.5; }
 @media (hover: hover) {
   .textLink:hover, .spot a:hover { color: #273d35; text-decoration-thickness: 2px; }
 }
@@ -110,10 +110,10 @@
   .about .tableMoment { grid-column: 1 / -1; width: calc(100% + 2 * max(40px, (100vw - 1320px) / 2)); margin: 0 calc(-1 * max(40px, (100vw - 1320px) / 2)) 15px; }
   .aboutArt { width: 100%; max-width: 430px; }
   .aboutCopy .eyebrow, .aboutCopy h2, .cateringCopy .eyebrow, .cateringCopy h2, .spotsHead { text-align: left; }
-  .catering { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .catering { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
   .cateringPhoto { min-height: 500px; }
   .cateringCopy { padding: 62px clamp(32px, 7vw, 100px); align-self: center; }
-  .cateringActions { justify-items: start; margin-left: 0; }
+  .cateringActions { justify-content: flex-start; margin-left: 0; }
   .spots { padding-inline: max(40px, calc((100vw - 1320px) / 2)); }
   .spotsHead, .spotGrid { width: 100%; }
   .spotGrid { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -166,12 +166,12 @@
   .heroEyebrow, .hero .descriptor { display: none; }
   .actions {
     order: 2;
-    width: 100%;
-    margin: 10px 0 0;
+    width: max-content;
+    max-width: 100%;
+    margin: 10px auto 0;
     gap: 10px;
-    flex-wrap: wrap;
   }
-  .actions > .action { min-height: 50px; flex: 1 1 145px; }
+  .actions > .action { min-height: 50px; flex: initial; }
 }
 
 @media (prefers-reduced-motion: reduce) {
