@@ -5,11 +5,12 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import PhoneIcon from "./PhoneIcon";
+import { scrollToSection } from "../scroll-to-section";
 import { restaurant } from "../site-info";
 import styles from "./SiteNavigation.module.css";
 
 const EXPLORE_LINKS = [
-  { label: "Home", href: "/#hero-title" },
+  { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
   { label: "Catering", href: "/#catering" },
   { label: "Guest reviews", href: "/#guest-reviews" },
@@ -140,7 +141,21 @@ export default function SiteNavigation() {
         <h2>Explore</h2>
         <div className={styles.exploreLinks}>
           {EXPLORE_LINKS.map((item) => (
-            <Link href={item.href} key={item.label} onClick={() => dismissExplore()}>{item.label}</Link>
+            <Link
+              href={item.href}
+              key={item.label}
+              onClick={(event) => {
+                dismissExplore();
+                if (item.label !== "Home" || pathname !== "/") return;
+                event.preventDefault();
+                if (window.location.pathname !== "/" || window.location.hash || window.location.search) {
+                  window.history.pushState(window.history.state, "", "/");
+                }
+                scrollToSection(document.body);
+              }}
+            >
+              {item.label}
+            </Link>
           ))}
         </div>
       </div>
