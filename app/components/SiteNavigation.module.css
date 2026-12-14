@@ -35,15 +35,21 @@
     background: var(--cream);
   }
 
+  .menuTopBar {
+    display: grid;
+    grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
+    column-gap: 8px;
+  }
+
   .menuBrand {
-    position: absolute;
-    top: 50%;
-    left: 50%;
     width: min(32vw, 132px);
     display: block;
-    transform: translate(-50%, -50%);
+    justify-self: center;
   }
   .menuBrand img { display: block; width: 100%; height: auto; }
+  .menuTopBar .hamburger { grid-column: 1; grid-row: 1; justify-self: start; }
+  .menuTopBar .menuBrand { position: static; grid-column: 2; grid-row: 1; transform: none; }
+  .menuTopBar .actions { grid-column: 3; grid-row: 1; justify-self: end; }
 
   .hamburger {
     width: 44px;

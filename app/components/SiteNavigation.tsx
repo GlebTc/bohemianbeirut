@@ -112,7 +112,7 @@ export default function SiteNavigation() {
       aria-hidden={!isVisible}
       inert={!isVisible}
     >
-      <div className={styles.topBar}>
+      <div className={`${styles.topBar} ${isMenu ? styles.menuTopBar : ""}`}>
         <button
           ref={toggleRef}
           className={styles.hamburger}
