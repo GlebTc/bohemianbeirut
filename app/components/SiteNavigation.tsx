@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import PhoneIcon from "./PhoneIcon";
 import { restaurant } from "../site-info";
 import styles from "./SiteNavigation.module.css";
@@ -31,7 +31,7 @@ export default function SiteNavigation() {
     if (restoreFocus) window.requestAnimationFrame(() => toggleRef.current?.focus());
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (pathname === "/menu") {
       setIsVisible(true);
       return;
@@ -51,12 +51,14 @@ export default function SiteNavigation() {
     const observer = new IntersectionObserver(updateFromCtaPosition, { root: null, threshold: 0 });
     observer.observe(ctaRow);
     updateFromCtaPosition();
+    window.addEventListener("scroll", updateFromCtaPosition, { passive: true });
     window.addEventListener("pageshow", updateFromCtaPosition);
     window.addEventListener("popstate", updateFromCtaPosition);
     window.addEventListener("hashchange", updateFromCtaPosition);
     window.addEventListener("resize", updateFromCtaPosition);
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", updateFromCtaPosition);
       window.removeEventListener("pageshow", updateFromCtaPosition);
       window.removeEventListener("popstate", updateFromCtaPosition);
       window.removeEventListener("hashchange", updateFromCtaPosition);
