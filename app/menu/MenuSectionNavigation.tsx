@@ -20,11 +20,9 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
 
     const root = document.documentElement;
     const previousMobileHeight = root.style.getPropertyValue("--menu-mobile-controls-height");
-    const previousDesktopHeight = root.style.getPropertyValue("--menu-desktop-controls-height");
     const updateHeight = () => {
       const height = `${Math.ceil(nav.getBoundingClientRect().height)}px`;
       root.style.setProperty("--menu-mobile-controls-height", height);
-      root.style.setProperty("--menu-desktop-controls-height", height);
     };
     updateHeight();
     const resizeObserver = new ResizeObserver(updateHeight);
@@ -141,30 +139,53 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
       window.removeEventListener("popstate", onPopState);
       if (previousMobileHeight) root.style.setProperty("--menu-mobile-controls-height", previousMobileHeight);
       else root.style.removeProperty("--menu-mobile-controls-height");
-      if (previousDesktopHeight) root.style.setProperty("--menu-desktop-controls-height", previousDesktopHeight);
-      else root.style.removeProperty("--menu-desktop-controls-height");
     };
   }, [sectionIds, view]);
 
+  const viewChoices = (
+    <div className={styles.viewChoices} role="group" aria-label="Menu type">
+      <Link className={view === "food" ? styles.activeView : styles.viewChoice} href="/menu#lunch" scroll={false} aria-current={view === "food" ? "page" : undefined}>Food</Link>
+      <Link className={view === "drinks" ? styles.activeView : styles.viewChoice} href="/menu?view=drinks#cold-drinks" scroll={false} aria-current={view === "drinks" ? "page" : undefined}>Drinks</Link>
+    </div>
+  );
+  const categoryChoices = (className: string, key?: string) => (
+    <div className={className} key={key} role="group" aria-label={`${view === "food" ? "Food" : "Drinks"} categories`}>
+      {sections.map((section) => (
+        <a
+          key={section.id}
+          className={activeId === section.id ? styles.activeCategory : styles.category}
+          href={`#${section.id}`}
+          data-menu-category
+          aria-current={activeId === section.id ? "location" : undefined}
+        >
+          {section.navLabel}
+        </a>
+      ))}
+    </div>
+  );
+
   return (
-    <nav className={styles.menuNavigation} ref={navigationRef} aria-label="Menu navigation">
-      <div className={styles.viewChoices} role="group" aria-label="Menu type">
-        <Link className={view === "food" ? styles.activeView : styles.viewChoice} href="/menu#lunch" scroll={false} aria-current={view === "food" ? "page" : undefined}>Food</Link>
-        <Link className={view === "drinks" ? styles.activeView : styles.viewChoice} href="/menu?view=drinks#cold-drinks" scroll={false} aria-current={view === "drinks" ? "page" : undefined}>Drinks</Link>
-      </div>
-      <div key={view} className={styles.categoryChoices} role="group" aria-label={`${view === "food" ? "Food" : "Drinks"} categories`}>
-        {sections.map((section) => (
-          <a
-            key={section.id}
-            className={activeId === section.id ? styles.activeCategory : styles.category}
-            href={`#${section.id}`}
-            data-menu-category
-            aria-current={activeId === section.id ? "location" : undefined}
-          >
-            {section.navLabel}
-          </a>
-        ))}
-      </div>
-    </nav>
+    <>
+      <nav className={styles.menuNavigation} ref={navigationRef} aria-label="Menu navigation">
+        {viewChoices}
+        {categoryChoices(styles.categoryChoices, view)}
+      </nav>
+      <aside className={styles.desktopIndex} aria-label={`${view === "food" ? "Food" : "Drinks"} menu index`}>
+        {viewChoices}
+        <nav className={styles.desktopCategories} aria-label="Menu sections">
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              className={activeId === section.id ? styles.activeIndexLink : styles.indexLink}
+              href={`#${section.id}`}
+              data-menu-category
+              aria-current={activeId === section.id ? "location" : undefined}
+            >
+              {section.navLabel}
+            </a>
+          ))}
+        </nav>
+      </aside>
+    </>
   );
 }

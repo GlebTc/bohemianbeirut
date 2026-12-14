@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import PhoneIcon from "./PhoneIcon";
@@ -123,8 +124,13 @@ export default function SiteNavigation() {
         >
           <span className={`${styles.hamburgerIcon} ${exploreOpen ? styles.hamburgerOpen : ""}`} aria-hidden="true"><i /><i /><i /></span>
         </button>
+        {isMenu && (
+          <Link className={styles.menuBrand} href="/" aria-label="Bohemian Beirut home" onClick={() => dismissExplore()}>
+            <Image src="/brand/wordmark.svg" alt="" width={350} height={129} priority />
+          </Link>
+        )}
         <div className={styles.actions}>
-          <Link className={styles.menuLink} href="/menu" aria-current={isMenu ? "page" : undefined} onClick={() => dismissExplore()} >Menu</Link>
+          {!isMenu && <Link className={styles.menuLink} href="/menu" onClick={() => dismissExplore()}>Menu</Link>}
           <a className="action actionPrimary" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut" onClick={() => dismissExplore()}>
             <PhoneIcon /><span>Call</span>
           </a>

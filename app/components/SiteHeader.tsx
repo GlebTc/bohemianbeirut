@@ -3,9 +3,9 @@ import PhoneIcon from "./PhoneIcon";
 import { restaurant } from "../site-info";
 import styles from "./SiteHeader.module.css";
 
-export default function SiteHeader({ home = false }: { home?: boolean }) {
+export default function SiteHeader({ home = false, menuPage = false }: { home?: boolean; menuPage?: boolean }) {
   return (
-    <header className={`${styles.header} ${home ? styles.homeHeader : ""}`}>
+    <header className={`${styles.header} ${home ? styles.homeHeader : ""} ${menuPage ? styles.menuPageHeader : ""}`}>
       <Link className={styles.brand} href="/" aria-label="Bohemian Beirut home">
         {/* The supplied wordmark is the restaurant’s original brand artwork. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

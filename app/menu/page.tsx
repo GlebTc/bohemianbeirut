@@ -57,15 +57,15 @@ export default async function MenuPage({ searchParams }: Props) {
 
   return (
     <main className={styles.page}>
-      <SiteHeader />
+      <SiteHeader menuPage />
       <div className={styles.menuShell}>
-        <div className={styles.intro}>
-          <h1 className={styles.menuTitle} id="menu-title">Menu</h1>
-        </div>
-        <MenuSectionNavigation view={view} sections={sections} />
-        <div className={styles.menuColumn}>
-          <div key={view} className={styles.viewContent}>
-            <MenuContents sections={sections} />
+        <h1 className={styles.visuallyHidden}>Bohemian Beirut menu</h1>
+        <div className={styles.menuLayout}>
+          <MenuSectionNavigation view={view} sections={sections} />
+          <div className={styles.menuColumn}>
+            <div key={view} className={styles.viewContent}>
+              <MenuContents sections={sections} />
+            </div>
           </div>
         </div>
       </div>

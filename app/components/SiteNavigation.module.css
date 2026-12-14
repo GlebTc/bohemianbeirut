@@ -25,6 +25,7 @@
   }
 
   .topBar {
+    position: relative;
     min-height: 56px;
     padding: 0 16px;
     display: flex;
@@ -33,6 +34,16 @@
     border-bottom: 1px solid rgba(63, 88, 80, .2);
     background: var(--cream);
   }
+
+  .menuBrand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(32vw, 132px);
+    display: block;
+    transform: translate(-50%, -50%);
+  }
+  .menuBrand img { display: block; width: 100%; height: auto; }
 
   .hamburger {
     width: 44px;

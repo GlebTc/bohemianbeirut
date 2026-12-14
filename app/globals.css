@@ -11,9 +11,7 @@
   --mobile-topbar-height: calc(56px + env(safe-area-inset-top, 0px));
   --home-section-offset: var(--mobile-topbar-height);
   --menu-mobile-controls-height: 110px;
-  --menu-desktop-controls-height: 118px;
   --menu-section-offset: calc(var(--mobile-topbar-height) + var(--menu-mobile-controls-height));
-  --menu-desktop-section-offset: calc(100px + var(--menu-desktop-controls-height));
   --desktop-section-offset: 100px;
 }
 

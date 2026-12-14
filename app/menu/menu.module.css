@@ -1,11 +1,7 @@
 .page { min-height: 100vh; }
-.menuShell { width: min(100% - 40px, 1180px); margin: 0 auto; padding: 5px 0 72px; }
-.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 0 13px; }
-.intro h1 { margin: 0; color: var(--green); font-family: var(--serif); font-size: clamp(48px, 12vw, 66px); font-weight: 500; letter-spacing: -.055em; line-height: .95; }
-.menuTitle { position: relative; animation: menu-heading-settle var(--motion-panel) var(--ease-brand) both; }
-.menuTitle::after { content: ""; position: absolute; right: 0; bottom: -8px; left: 0; height: 1px; background: var(--rose); transform: scaleX(0); transform-origin: left center; animation: menu-rule-draw var(--motion-panel) var(--ease-brand) 35ms both; }
-@keyframes menu-heading-settle { from { transform: translateY(5px); } to { transform: translateY(0); } }
-@keyframes menu-rule-draw { to { transform: scaleX(1); } }
+.menuShell { width: min(100% - 40px, 1180px); margin: 0 auto; padding: var(--mobile-topbar-height) 0 72px; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.menuLayout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .menuNavigation {
   position: sticky;
   z-index: 5;
@@ -14,6 +10,7 @@
   border-block: 1px solid rgba(63, 88, 80, .16);
   background: var(--cream);
 }
+.desktopIndex { display: none; }
 .viewChoices {
   min-height: 52px;
   padding: 0 20px;
@@ -71,7 +68,6 @@
 @keyframes menu-content-enter { from { opacity: .88; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 .menuColumn { min-width: 0; }
-.mobileSectionHeading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .sections { min-width: 0; }
 .section { scroll-margin-top: var(--menu-section-offset); padding: 21px 0 5px; }
 .section + .section { margin-top: 13px; }
@@ -97,17 +93,23 @@
 .winePrice .price { font-size: 14px; }
 .orderCall { padding: 21px 0 0; }
 .orderCall a { width: 100%; }
-@media (hover: hover) { .category:hover, .viewChoice:hover { border-color: var(--rose); } }
+@media (hover: hover) {
+  .category:hover, .viewChoice:hover { border-color: var(--rose); }
+  .desktopCategories a:hover { border-color: var(--rose); color: var(--green); }
+}
 
 @media (min-width: 760px) {
   .menuShell { padding-top: 11px; }
-  .intro { margin-bottom: 16px; }
-  .intro h1 { font-size: 62px; }
-  .menuNavigation { top: 100px; margin-inline: 0; }
-  .viewChoices { min-height: 56px; padding-inline: 0; }
-  .categoryChoices { min-height: 60px; padding-inline: 0; }
-  .section { scroll-margin-top: var(--menu-desktop-section-offset); padding-top: 0; }
-  .section h2 { scroll-margin-top: var(--menu-desktop-section-offset); }
+  .menuLayout { grid-template-columns: 166px minmax(0, 650px); gap: clamp(36px, 6vw, 82px); align-items: start; }
+  .menuNavigation { top: 100px; display: none; }
+  .desktopIndex { position: sticky; top: 116px; display: block; align-self: start; }
+  .desktopIndex .viewChoices { min-height: 48px; padding: 0; gap: 14px; }
+  .desktopIndex .viewChoice, .desktopIndex .activeView { font-size: 14px; }
+  .desktopCategories { display: grid; gap: 2px; margin-top: 10px; }
+  .desktopCategories a { min-width: 0; min-height: 44px; padding: 5px 8px; display: flex; align-items: center; border-left: 1px solid rgba(63, 88, 80, .2); color: #625c61; font-size: 14px; line-height: 1.3; text-decoration: none; transition: color var(--motion-quick) var(--ease-brand), border-color var(--motion-quick) var(--ease-brand), background-color var(--motion-quick) var(--ease-brand); }
+  .desktopCategories .activeIndexLink { border-color: var(--green); color: var(--green); background: rgba(63, 88, 80, .06); font-weight: 700; }
+  .section { scroll-margin-top: var(--desktop-section-offset); padding-top: 0; }
+  .section h2 { scroll-margin-top: var(--desktop-section-offset); }
   .section + .section { margin-top: 35px; }
   .section h2 { font-size: 29px; }
   .item { padding: 17px 0 18px; }
@@ -125,8 +127,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menuTitle, .menuTitle::after, .categoryChoices, .viewContent { animation: none; }
-  .menuTitle { transform: none; }
-  .menuTitle::after { transform: scaleX(1); }
+  .categoryChoices, .viewContent { animation: none; }
   .viewChoice::after, .activeView::after, .category, .activeCategory { transition: none; }
+  .desktopCategories a { transition: none; }
 }
