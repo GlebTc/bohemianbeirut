@@ -22,34 +22,47 @@ export default function SiteNavigation() {
   const [isVisible, setIsVisible] = useState(pathname === "/menu");
   const navigationRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const exploreOpenRef = useRef(false);
   const isMenu = pathname === "/menu";
 
   const dismissExplore = useCallback((restoreFocus = false) => {
+    exploreOpenRef.current = false;
     setExploreOpen(false);
     if (restoreFocus) window.requestAnimationFrame(() => toggleRef.current?.focus());
   }, []);
 
   useEffect(() => {
-    const updateFromScroll = () => {
-      const y = window.scrollY;
-      if (pathname === "/menu") setIsVisible(true);
-      else if (y > 48) setIsVisible(true);
-      else if (y <= 8) {
-        setIsVisible(false);
-        setExploreOpen(false);
-      }
-    };
+    if (pathname === "/menu") {
+      setIsVisible(true);
+      return;
+    }
 
-    updateFromScroll();
-    window.addEventListener("scroll", updateFromScroll, { passive: true });
-    window.addEventListener("pageshow", updateFromScroll);
-    window.addEventListener("popstate", updateFromScroll);
-    return () => {
-      window.removeEventListener("scroll", updateFromScroll);
-      window.removeEventListener("pageshow", updateFromScroll);
-      window.removeEventListener("popstate", updateFromScroll);
+    const ctaRow = document.getElementById("hero-actions");
+    if (!ctaRow) {
+      setIsVisible(false);
+      return;
+    }
+
+    const updateFromCtaPosition = () => {
+      const shouldShow = ctaRow.getBoundingClientRect().bottom <= 0;
+      setIsVisible(shouldShow);
+      if (!shouldShow && exploreOpenRef.current) dismissExplore();
     };
-  }, [pathname]);
+    const observer = new IntersectionObserver(updateFromCtaPosition, { root: null, threshold: 0 });
+    observer.observe(ctaRow);
+    updateFromCtaPosition();
+    window.addEventListener("pageshow", updateFromCtaPosition);
+    window.addEventListener("popstate", updateFromCtaPosition);
+    window.addEventListener("hashchange", updateFromCtaPosition);
+    window.addEventListener("resize", updateFromCtaPosition);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("pageshow", updateFromCtaPosition);
+      window.removeEventListener("popstate", updateFromCtaPosition);
+      window.removeEventListener("hashchange", updateFromCtaPosition);
+      window.removeEventListener("resize", updateFromCtaPosition);
+    };
+  }, [dismissExplore, pathname]);
 
   useEffect(() => {
     if (!exploreOpen) return;
@@ -71,12 +84,15 @@ export default function SiteNavigation() {
   }, [dismissExplore, exploreOpen]);
 
   const toggleExplore = () => {
-    if (exploreOpen) {
+    if (exploreOpenRef.current) {
       dismissExplore();
       return;
     }
+    exploreOpenRef.current = true;
     setExploreOpen(true);
-    window.requestAnimationFrame(() => navigationRef.current?.querySelector<HTMLAnchorElement>("#mobile-explore-panel a")?.focus());
+    window.requestAnimationFrame(() => {
+      if (exploreOpenRef.current) navigationRef.current?.querySelector<HTMLAnchorElement>("#mobile-explore-panel a")?.focus();
+    });
   };
 
   return (
@@ -106,7 +122,7 @@ export default function SiteNavigation() {
           </a>
         </div>
       </div>
-      <div className={styles.explorePanel} id="mobile-explore-panel" hidden={!exploreOpen}>
+      <div className={`${styles.explorePanel} ${exploreOpen ? styles.explorePanelOpen : ""}`} id="mobile-explore-panel" aria-hidden={!exploreOpen} inert={!exploreOpen}>
         <h2>Explore</h2>
         <div className={styles.exploreLinks}>
           {EXPLORE_LINKS.map((item) => (

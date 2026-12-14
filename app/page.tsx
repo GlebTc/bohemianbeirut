@@ -16,7 +16,7 @@ export default function Home() {
           <p className={styles.heroEyebrow}>Lebanese food <span>·</span> Dundas, Ontario</p>
           <h1 id="hero-title"><span>Never</span>{" "}<span>Leave</span>{" "}<span>Empty</span></h1>
           <p className={styles.descriptor}>Made for sharing, with a place at the table for everyone.</p>
-          <div className={styles.actions}>
+          <div className={styles.actions} id="hero-actions">
             <Link className="action actionPrimary" href="/menu">Menu</Link>
             <a className="action actionSecondary" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut"><PhoneIcon /><span>Call</span></a>
           </div>

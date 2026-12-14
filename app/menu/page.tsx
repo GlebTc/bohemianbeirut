@@ -68,7 +68,7 @@ export default async function MenuPage({ searchParams }: Props) {
       <SiteHeader />
       <div className={styles.menuShell}>
         <div className={styles.intro}>
-          <h1 id="menu-title">Menu</h1>
+          <h1 className={styles.menuTitle} id="menu-title">Menu</h1>
           <MenuChoice view={view} />
         </div>
         <div className={styles.mobileNav}>

@@ -2,6 +2,10 @@
 .menuShell { width: min(100% - 40px, 1180px); margin: 0 auto; padding: 5px 0 72px; }
 .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 0 17px; }
 .intro h1 { margin: 0; color: var(--green); font-family: var(--serif); font-size: clamp(48px, 12vw, 66px); font-weight: 500; letter-spacing: -.055em; line-height: .95; }
+.menuTitle { position: relative; animation: menu-heading-settle 220ms var(--ease-brand) both; }
+.menuTitle::after { content: ""; position: absolute; right: 0; bottom: -8px; left: 0; height: 1px; background: var(--rose); transform: scaleX(0); transform-origin: left center; animation: menu-rule-draw 220ms var(--ease-brand) 35ms both; }
+@keyframes menu-heading-settle { from { transform: translateY(5px); } to { transform: translateY(0); } }
+@keyframes menu-rule-draw { to { transform: scaleX(1); } }
 .intro > .choices { display: none; }
 
 .choices { display: flex; align-items: stretch; gap: 4px; }
@@ -140,4 +144,10 @@
   .mobileNav .jumpControl select { width: auto; flex: 1; padding-right: 23px; text-align: right; }
   .mobileNav .selectArrow { top: 8px; }
   .section, .section h2 { scroll-margin-top: calc(120px + env(safe-area-inset-top, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuTitle, .menuTitle::after { animation: none; }
+  .menuTitle { transform: none; }
+  .menuTitle::after { transform: scaleX(1); }
 }

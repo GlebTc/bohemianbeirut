@@ -4,6 +4,10 @@
   --rose: #DA8684;
   --plum: #3E3547;
   --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --motion-quick: 140ms;
+  --motion-panel: 200ms;
+  --motion-scene: 360ms;
+  --ease-brand: cubic-bezier(.2, .65, .3, 1);
 }
 
 * { box-sizing: border-box; }
@@ -26,7 +30,7 @@ a:active { opacity: .72; }
   font: 600 14px/1.35 Arial, Helvetica, sans-serif;
   text-align: center;
   text-decoration: none;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  transition: color var(--motion-quick) var(--ease-brand), background-color var(--motion-quick) var(--ease-brand), border-color var(--motion-quick) var(--ease-brand);
   -webkit-tap-highlight-color: transparent;
 }
 .actionPrimary { border-color: var(--green); color: var(--cream); background: var(--green); }
@@ -45,7 +49,7 @@ a:active { opacity: .72; }
   color: inherit;
   background: transparent;
   cursor: pointer;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  transition: color var(--motion-quick) var(--ease-brand), background-color var(--motion-quick) var(--ease-brand), border-color var(--motion-quick) var(--ease-brand);
   -webkit-tap-highlight-color: transparent;
 }
 .iconControl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

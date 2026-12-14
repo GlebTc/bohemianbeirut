@@ -2,7 +2,7 @@
 .columns { width: min(100%, 1100px); margin: auto; display: grid; grid-template-columns: 1fr; gap: 22px; text-align: left; }
 .columns h2 { margin: 0 0 10px; color: #f0aeaa; font-size: 12px; letter-spacing: .13em; text-transform: uppercase; }
 .columns p { margin: 0 0 8px; line-height: 1.55; }
-.columns a { min-height: 44px; display: flex; align-items: center; width: fit-content; margin: 0 0 4px; color: var(--cream); text-decoration: underline; text-underline-offset: 4px; transition: color 160ms ease; }
+.columns a { min-height: 44px; display: flex; align-items: center; width: fit-content; margin: 0 0 4px; color: var(--cream); text-decoration: underline; text-underline-offset: 4px; transition: color var(--motion-quick) var(--ease-brand); }
 .hours { display: grid; gap: 3px; }
 .columns .hoursRow { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; line-height: 1.5; }
 .columns .phoneNumber { margin-top: 7px; font-variant-numeric: tabular-nums; }
