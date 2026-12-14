@@ -1,6 +1,5 @@
-import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
-import MenuJumpSelect from "./MenuJumpSelect";
+import MenuSectionNavigation from "./MenuSectionNavigation";
 import PhoneIcon from "../components/PhoneIcon";
 import { restaurant } from "../site-info";
 import { sectionsForView, type MenuItem, type MenuSection, type MenuView } from "./menu-data";
@@ -51,13 +50,6 @@ function MenuContents({ sections }: { sections: MenuSection[] }) {
   </div>;
 }
 
-function MenuChoice({ view }: { view: MenuView }) {
-  return <div className={styles.choices} aria-label="Menu type">
-    <Link className={view === "food" ? styles.activeChoice : styles.choice} href="/menu" aria-current={view === "food" ? "page" : undefined} scroll>Food</Link>
-    <Link className={view === "drinks" ? styles.activeChoice : styles.choice} href="/menu?view=drinks" aria-current={view === "drinks" ? "page" : undefined} scroll>Drinks</Link>
-  </div>;
-}
-
 export default async function MenuPage({ searchParams }: Props) {
   const { view: requestedView } = await searchParams;
   const view: MenuView = requestedView === "drinks" ? "drinks" : "food";
@@ -69,19 +61,10 @@ export default async function MenuPage({ searchParams }: Props) {
       <div className={styles.menuShell}>
         <div className={styles.intro}>
           <h1 className={styles.menuTitle} id="menu-title">Menu</h1>
-          <MenuChoice view={view} />
         </div>
-        <div className={styles.mobileNav}>
-          <MenuChoice view={view} />
-          <MenuJumpSelect sections={sections} />
-        </div>
-        <div className={styles.menuLayout}>
-          <aside className={styles.desktopIndex} aria-label={`${view === "food" ? "Food" : "Drinks"} menu sections`}>
-            <nav aria-label="Jump to section">
-              {sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.navLabel}</a>)}
-            </nav>
-          </aside>
-          <div className={styles.menuColumn}>
+        <MenuSectionNavigation view={view} sections={sections} />
+        <div className={styles.menuColumn}>
+          <div key={view} className={styles.viewContent}>
             <MenuContents sections={sections} />
           </div>
         </div>

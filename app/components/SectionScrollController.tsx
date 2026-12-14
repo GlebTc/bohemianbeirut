@@ -16,6 +16,7 @@ export default function SectionScrollController() {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const clicked = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!clicked || clicked.target && clicked.target !== "_self" || clicked.hasAttribute("download")) return;
+      if (clicked.hasAttribute("data-menu-category")) return;
 
       const url = new URL(clicked.href, window.location.href);
       if (url.origin !== window.location.origin || !url.hash) return;

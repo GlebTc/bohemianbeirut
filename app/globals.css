@@ -5,13 +5,15 @@
   --plum: #3E3547;
   --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --motion-quick: 140ms;
-  --motion-panel: 200ms;
+  --motion-panel: 260ms;
   --motion-scene: 360ms;
   --ease-brand: cubic-bezier(.2, .65, .3, 1);
   --mobile-topbar-height: calc(56px + env(safe-area-inset-top, 0px));
   --home-section-offset: var(--mobile-topbar-height);
-  --menu-mobile-controls-height: 59px;
+  --menu-mobile-controls-height: 110px;
+  --menu-desktop-controls-height: 118px;
   --menu-section-offset: calc(var(--mobile-topbar-height) + var(--menu-mobile-controls-height));
+  --menu-desktop-section-offset: calc(100px + var(--menu-desktop-controls-height));
   --desktop-section-offset: 100px;
 }
 

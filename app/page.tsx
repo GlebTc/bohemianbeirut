@@ -25,12 +25,12 @@ export default function Home() {
           <HeroVisual />
         </div>
       </section>
+      <section className={styles.tableMoment} aria-labelledby="table-moment-title">
+        <Image className={styles.tablePhoto} src="/images/original/shared-table.jpg" alt="Friends reaching across a table of Lebanese dishes" fill sizes="100vw" loading="lazy" />
+        <div className={styles.tableShade} />
+        <h2 id="table-moment-title">This might<br className={styles.mobileOnly} /> get personal</h2>
+      </section>
       <section className={styles.about} id="about" aria-labelledby="about-title">
-        <div className={styles.tableMoment} aria-label="This might get personal">
-          <Image className={styles.tablePhoto} src="/images/original/shared-table.jpg" alt="Friends reaching across a table of Lebanese dishes" fill sizes="100vw" loading="lazy" />
-          <div className={styles.tableShade} />
-          <h2>This might<br className={styles.mobileOnly} /> get personal</h2>
-        </div>
         <div className={styles.aboutArt}>
           {/* Original hand-drawn portrait of Maro. */}
           <Image src="/images/original/about-maro.svg" alt="Illustration of Maro in his hat" width={460} height={530} loading="lazy" />
@@ -65,7 +65,11 @@ export default function Home() {
           </article>
           <article className={styles.spot}>
             <div className={styles.poster}><Image src="/images/original/raz.jpg" alt="Raz restaurant poster" width={800} height={800} loading="lazy" /></div>
-            <div className={styles.spotCaption}><h3>Raz</h3><a className={styles.spotAddress} href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Raz, 65 King St W, Dundas, Ontario")}`} target="_blank" rel="noreferrer">65 King St W, Dundas, Ontario</a><a href="https://razdundas.ca/" target="_blank" rel="noreferrer">Explore Raz <span aria-hidden="true">↗</span></a></div>
+            <div className={styles.spotCaption}>
+              <h3>Raz</h3>
+              <a className={styles.spotAddress} href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Raz, 65 King St W, Dundas, Ontario")}`} target="_blank" rel="noopener noreferrer">65 King St W, Dundas, Ontario</a>
+              <a href="https://razdundas.ca/" target="_blank" rel="noopener noreferrer">Explore Raz <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
         </div>
       </section>

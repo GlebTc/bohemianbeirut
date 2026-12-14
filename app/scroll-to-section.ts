@@ -1,15 +1,31 @@
 let activeFrame: number | null = null;
 let removeInterruptListeners: (() => void) | null = null;
+let activeCallbacks: { onComplete?: () => void; onInterrupt?: () => void } | null = null;
 
-function cancelActiveScroll() {
+function clearActiveScroll() {
   if (activeFrame !== null) window.cancelAnimationFrame(activeFrame);
   activeFrame = null;
   removeInterruptListeners?.();
   removeInterruptListeners = null;
 }
 
-export function scrollToSection(target: HTMLElement) {
+function cancelActiveScroll() {
+  const callbacks = activeCallbacks;
+  activeCallbacks = null;
+  clearActiveScroll();
+  callbacks?.onInterrupt?.();
+}
+
+export function scrollToSection(target: HTMLElement, callbacks?: { onComplete?: () => void; onInterrupt?: () => void }) {
   cancelActiveScroll();
+  activeCallbacks = callbacks ?? null;
+
+  const complete = () => {
+    const current = activeCallbacks;
+    activeCallbacks = null;
+    clearActiveScroll();
+    current?.onComplete?.();
+  };
 
   const topMargin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
   const destination = Math.max(0, window.scrollY + target.getBoundingClientRect().top - topMargin);
@@ -19,6 +35,7 @@ export function scrollToSection(target: HTMLElement) {
 
   if (reduceMotion || Math.abs(distance) < 1) {
     window.scrollTo({ top: destination, behavior: "instant" });
+    complete();
     return;
   }
 
@@ -31,10 +48,12 @@ export function scrollToSection(target: HTMLElement) {
   };
   window.addEventListener("wheel", interrupt, { passive: true });
   window.addEventListener("touchstart", interrupt, { passive: true });
+  window.addEventListener("pointerdown", interrupt, { passive: true });
   window.addEventListener("keydown", interruptWithKeyboard);
   removeInterruptListeners = () => {
     window.removeEventListener("wheel", interrupt);
     window.removeEventListener("touchstart", interrupt);
+    window.removeEventListener("pointerdown", interrupt);
     window.removeEventListener("keydown", interruptWithKeyboard);
   };
 
@@ -47,7 +66,7 @@ export function scrollToSection(target: HTMLElement) {
 
     window.scrollTo({ top: start + distance * eased, behavior: "instant" });
     if (progress < 1) activeFrame = window.requestAnimationFrame(animate);
-    else cancelActiveScroll();
+    else complete();
   };
 
   activeFrame = window.requestAnimationFrame(animate);

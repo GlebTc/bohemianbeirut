@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./HeroVisual.module.css";
-import { CAROUSEL_INTERVAL_MS } from "./carousel-config";
+import { CAROUSEL_FADE_MS, CAROUSEL_INTERVAL_MS } from "./carousel-config";
 
 const SCENE_TIMES = [0, 3.8, 6, 10, 14];
 
@@ -58,8 +58,8 @@ export default function HeroVisual() {
       transitionTimerRef.current = window.setTimeout(() => {
         video.currentTime = sceneTime;
         pendingSceneRef.current = null;
-        revealTimerRef.current = window.setTimeout(() => setIsFading(false), 260);
-      }, 180);
+        revealTimerRef.current = window.setTimeout(() => setIsFading(false), CAROUSEL_FADE_MS);
+      }, CAROUSEL_FADE_MS);
     } else {
       transitionTimerRef.current = window.setTimeout(() => setIsFading(false), 420);
     }
