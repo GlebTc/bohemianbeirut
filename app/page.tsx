@@ -25,7 +25,7 @@ export default function Home() {
           <HeroVisual />
         </div>
       </section>
-      <section className={styles.about} aria-labelledby="about-title">
+      <section className={styles.about} id="about" aria-labelledby="about-title">
         <div className={styles.tableMoment} aria-label="This might get personal">
           <Image className={styles.tablePhoto} src="/images/original/shared-table.jpg" alt="Friends reaching across a table of Lebanese dishes" fill sizes="100vw" loading="lazy" />
           <div className={styles.tableShade} />
@@ -35,7 +35,7 @@ export default function Home() {
           {/* Original hand-drawn portrait of Maro. */}
           <Image src="/images/original/about-maro.svg" alt="Illustration of Maro in his hat" width={460} height={530} loading="lazy" />
         </div>
-        <div className={styles.aboutCopy} id="about">
+        <div className={styles.aboutCopy}>
           <p className={styles.eyebrow}>A little about us</p>
           <h2 id="about-title">The people behind Bohemian Beirut</h2>
           <p>Founded by Maro Al Chamaa and Afsan Ehsani, Bohemian Beirut grew from a love of bringing people together around food.</p>
@@ -43,9 +43,9 @@ export default function Home() {
           <a className={styles.textLink} href="#visit">Visit us in Dundas</a>
         </div>
       </section>
-      <section className={styles.catering} aria-labelledby="catering-title">
+      <section className={styles.catering} id="catering" aria-labelledby="catering-title">
         <div className={styles.cateringPhoto} role="img" aria-label="A table spread prepared for sharing" />
-        <div className={styles.cateringCopy} id="catering">
+        <div className={styles.cateringCopy}>
           <p className={styles.eyebrow}>Gathering somewhere else?</p>
           <h2 id="catering-title">Want to bring B.B. to you?</h2>
           <p>Our approach to catering is personal. Tell us about your gathering and what matters to you, and we’ll talk through the food together.</p>

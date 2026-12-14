@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "./menu.module.css";
+import { scrollToSection } from "../scroll-to-section";
 
 type Props = { sections: Array<{ id: string; navLabel: string }> };
 
@@ -15,9 +16,8 @@ export default function MenuJumpSelect({ sections }: Props) {
           const id = event.currentTarget.value;
           const section = document.getElementById(id);
           if (!section) return;
-          window.history.pushState(null, "", `#${id}`);
-          const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-          section.scrollIntoView({ behavior, block: "start" });
+          window.history.pushState(window.history.state, "", `#${id}`);
+          scrollToSection(section);
         }}
       >
         <option value="" disabled>Section</option>

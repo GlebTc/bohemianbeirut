@@ -40,26 +40,26 @@
 .tableMoment h2 { max-width: 1000px; margin: 0; padding: 30px 20px; color: var(--cream); font: 500 clamp(33px, 8vw, 64px)/1.04 var(--serif); letter-spacing: -.045em; text-align: center; animation: phrase-arrive var(--motion-panel) var(--ease-brand) both; }
 .mobileOnly { display: initial; }
 @keyframes phrase-arrive { from { opacity: .6; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
-.about { padding: 0 20px 56px; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; scroll-margin-top: 104px; }
+.about { padding: 0 20px 56px; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; scroll-margin-top: var(--home-section-offset); }
 .about .tableMoment { width: calc(100% + 40px); margin-inline: -20px; margin-bottom: 20px; }
 .aboutArt { width: min(65%, 290px); margin: 0 auto; }
 .aboutArt img { display: block; width: 100%; height: auto; }
-.aboutCopy { max-width: 580px; scroll-margin-top: 104px; }
+.aboutCopy { max-width: 580px; scroll-margin-top: var(--home-section-offset); }
 .aboutCopy .eyebrow, .aboutCopy h2 { text-align: center; }
 .aboutCopy h2, .cateringCopy h2, .spotsHead h2 { margin: 0; color: var(--green); font: 500 clamp(37px, 10vw, 56px)/1 var(--serif); letter-spacing: -.05em; }
 .aboutCopy > p:not(.eyebrow), .cateringCopy > p:not(.eyebrow) { color: var(--plum); font-size: 15px; line-height: 1.7; }
 .aboutCopy .textLink { display: inline-flex; min-height: 44px; align-items: center; margin-top: 10px; color: var(--green); }
 .textLink { text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color var(--motion-quick) var(--ease-brand); }
-.catering { display: grid; grid-template-columns: minmax(0, 1fr); background: #f3e3d3; scroll-margin-top: 104px; }
+.catering { display: grid; grid-template-columns: minmax(0, 1fr); background: #f3e3d3; scroll-margin-top: var(--home-section-offset); }
 .cateringPhoto, .cateringCopy { min-width: 0; }
 .cateringPhoto { min-height: 270px; background: linear-gradient(0deg, rgba(35,28,27,.08), rgba(35,28,27,.08)), url("/images/original/catering.jpg") center 52% / cover; }
-.cateringCopy { padding: 34px 24px 38px; scroll-margin-top: 104px; }
+.cateringCopy { padding: 34px 24px 38px; scroll-margin-top: var(--home-section-offset); }
 .cateringCopy .eyebrow { margin-top: 0; }
 .cateringCopy .eyebrow, .cateringCopy h2 { text-align: center; }
 .cateringCopy h2 { font-size: clamp(37px, 9vw, 54px); }
 .prep { font-size: 14px !important; }
 .cateringActions { width: max-content; max-width: 100%; margin: 18px auto 0; display: flex; justify-content: center; }
-.spots { padding: 56px 20px 65px; scroll-margin-top: 104px; }
+.spots { padding: 56px 20px 65px; scroll-margin-top: var(--home-section-offset); }
 .spotsHead { width: min(100%, 1100px); margin: 0 auto 28px; }
 .spotsHead { text-align: center; }
 .spotsHead h2 { font-size: clamp(44px, 11vw, 64px); }
@@ -78,6 +78,7 @@
 
 @media (min-width: 760px) {
   .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, calc(100svh - 100px)); margin: 0 auto; padding-bottom: 30px; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
+  .about, .aboutCopy, .catering, .cateringCopy, .spots { scroll-margin-top: var(--desktop-section-offset); }
   .hero::before { content: ""; position: absolute; z-index: 0; top: 50%; right: -1.5%; width: min(50vw, 680px); aspect-ratio: 1; border: 1px solid rgba(157, 97, 87, .17); border-radius: 50%; background: #f3e8dd; transform: translateY(-50%); }
   .heroCopy, .photoFrame { position: relative; z-index: 1; }
   .heroCopy { padding: 50px 0; text-align: left; }

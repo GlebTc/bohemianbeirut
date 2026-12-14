@@ -8,6 +8,11 @@
   --motion-panel: 200ms;
   --motion-scene: 360ms;
   --ease-brand: cubic-bezier(.2, .65, .3, 1);
+  --mobile-topbar-height: calc(56px + env(safe-area-inset-top, 0px));
+  --home-section-offset: var(--mobile-topbar-height);
+  --menu-mobile-controls-height: 59px;
+  --menu-section-offset: calc(var(--mobile-topbar-height) + var(--menu-mobile-controls-height));
+  --desktop-section-offset: 100px;
 }
 
 * { box-sizing: border-box; }

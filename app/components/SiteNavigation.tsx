@@ -85,6 +85,12 @@ export default function SiteNavigation() {
     };
   }, [dismissExplore, exploreOpen]);
 
+  useEffect(() => {
+    const onSectionNavigation = () => dismissExplore();
+    window.addEventListener("bohemianbeirut:section-navigation", onSectionNavigation);
+    return () => window.removeEventListener("bohemianbeirut:section-navigation", onSectionNavigation);
+  }, [dismissExplore]);
+
   const toggleExplore = () => {
     if (exploreOpenRef.current) {
       dismissExplore();
