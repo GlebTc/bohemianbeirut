@@ -12,7 +12,8 @@
   --home-section-offset: var(--mobile-topbar-height);
   --menu-mobile-controls-height: 110px;
   --menu-section-offset: calc(var(--mobile-topbar-height) + var(--menu-mobile-controls-height));
-  --desktop-section-offset: 100px;
+  --desktop-section-offset: 76px;
+  --menu-desktop-section-offset: 100px;
 }
 
 * { box-sizing: border-box; }
