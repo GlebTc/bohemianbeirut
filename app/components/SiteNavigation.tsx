@@ -107,12 +107,17 @@ export default function SiteNavigation() {
   return (
     <nav
       ref={navigationRef}
-      className={`${styles.mobileNavigation} ${isVisible ? styles.visible : ""}`}
+      className={`${styles.mobileNavigation} ${isMenu ? styles.menuNavigation : ""} ${isVisible ? styles.visible : ""}`}
       aria-label="Site navigation"
       aria-hidden={!isVisible}
       inert={!isVisible}
     >
       <div className={`${styles.topBar} ${isMenu ? styles.menuTopBar : ""}`}>
+        <nav className={styles.desktopLinks} aria-label="Explore the restaurant">
+          <Link href="/#about">About</Link>
+          <Link href="/#catering">Catering</Link>
+          <Link href="/#other-spots">Other spots</Link>
+        </nav>
         <button
           ref={toggleRef}
           className={styles.hamburger}
@@ -130,8 +135,8 @@ export default function SiteNavigation() {
           </Link>
         )}
         <div className={styles.actions}>
-          {!isMenu && <Link className={`action actionOutlined actionCompact ${styles.menuLink}`} href="/menu" onClick={() => dismissExplore()}><span className="actionLabel">Menu</span></Link>}
-          <a className="action actionFilled actionCompact" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut" onClick={() => dismissExplore()}>
+          {!isMenu && <Link className={`action actionFilled actionCompact ${styles.menuLink}`} href="/menu" onClick={() => dismissExplore()}><span className="actionLabel">Menu</span></Link>}
+          <a className={`action ${isMenu ? "actionFilled" : "actionOutlined"} actionCompact`} href={restaurant.phoneLink} aria-label="Call Bohemian Beirut" onClick={() => dismissExplore()}>
             <span className="actionLabel">Call</span>
           </a>
         </div>

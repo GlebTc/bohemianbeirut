@@ -11,7 +11,7 @@
 .arrow { width: 72px; min-height: 44px; padding: 0 8px; border: 1px solid rgba(250,242,232,.55); border-radius: 7px; color: var(--cream); background: transparent; font: 600 12px/1 Arial, Helvetica, sans-serif; cursor: pointer; transition: background-color var(--motion-quick) var(--ease-brand), border-color var(--motion-quick) var(--ease-brand); }
 .arrow:disabled { opacity: .45; cursor: default; }
 .position { min-width: 52px; color: rgba(250,242,232,.82); font-size: 13px; font-variant-numeric: tabular-nums; }
-.more { margin-top: 8px; }
+.more { min-height: 54px; margin-top: 12px; padding-top: 6px; padding-bottom: 2px; }
 .section .arrow:focus-visible, .section .more:focus-visible { outline: 3px solid #f0aeaa; outline-offset: 3px; }
 @media (hover: hover) { .arrow:not(:disabled):hover { background: rgba(250,242,232,.12); border-color: var(--cream); } }
 @media (min-width: 760px) { .section { padding: 82px 40px 70px; scroll-margin-top: var(--desktop-section-offset); } .track, .slide { min-height: 280px; } }

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import HeroVisual from "./components/HeroVisual";
-import SiteHeader from "./components/SiteHeader";
 import ReviewCarousel from "./components/ReviewCarousel";
 import { restaurant } from "./site-info";
 import styles from "./page.module.css";
@@ -9,9 +8,11 @@ import styles from "./page.module.css";
 export default function Home() {
   return (
     <main>
-      <SiteHeader home />
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
+          <Link className={styles.heroBrand} href="/" aria-label="Bohemian Beirut home">
+            <Image src="/brand/wordmark.svg" alt="Bohemian Beirut" width={350} height={129} priority />
+          </Link>
           <p className={styles.heroEyebrow}>Lebanese food <span>·</span> Dundas, Ontario</p>
           <h1 id="hero-title"><span>Never</span>{" "}<span>Leave</span>{" "}<span>Empty</span></h1>
           <p className={styles.descriptor}>Made for sharing, with a place at the table for everyone.</p>

@@ -8,6 +8,8 @@
 }
 
 .heroCopy { padding: 22px 0 30px; text-align: center; }
+.heroBrand { display: block; width: clamp(152px, 24vw, 220px); margin: 0 auto 22px; }
+.heroBrand img { display: block; width: 100%; height: auto; }
 .heroEyebrow { display: none; }
 .eyebrow {
   margin: 0 0 13px;
@@ -47,7 +49,7 @@
 .aboutCopy .eyebrow, .aboutCopy h2 { text-align: center; }
 .aboutCopy h2, .cateringCopy h2, .spotsHead h2 { margin: 0; color: var(--green); font: 500 clamp(37px, 10vw, 56px)/1 var(--serif); letter-spacing: -.05em; }
 .aboutCopy > p:not(.eyebrow), .cateringCopy > p:not(.eyebrow) { color: var(--plum); font-size: 15px; line-height: 1.7; }
-.aboutCopy a:global(.action) { margin-top: 10px; }
+.aboutCopy a:global(.action) { display: flex; width: fit-content; margin: 10px auto 0; }
 .catering { display: grid; grid-template-columns: minmax(0, 1fr); background: #f3e3d3; scroll-margin-top: var(--home-section-offset); }
 .cateringPhoto, .cateringCopy { min-width: 0; }
 .cateringPhoto { min-height: 270px; background: linear-gradient(0deg, rgba(35,28,27,.08), rgba(35,28,27,.08)), url("/images/original/catering.jpg") center 52% / cover; }
@@ -56,7 +58,7 @@
 .cateringCopy .eyebrow, .cateringCopy h2 { text-align: center; }
 .cateringCopy h2 { font-size: clamp(37px, 9vw, 54px); }
 .prep { font-size: 14px !important; }
-.cateringActions { width: max-content; max-width: 100%; margin: 18px auto 0; display: flex; justify-content: center; }
+.cateringActions { width: 100%; max-width: 100%; margin: 18px auto 0; display: flex; justify-content: center; }
 .spots { padding: 56px 20px 65px; scroll-margin-top: var(--home-section-offset); }
 .spotsHead { width: min(100%, 1100px); margin: 0 auto 28px; }
 .spotsHead { text-align: center; }
@@ -76,12 +78,13 @@
 }
 
 @media (min-width: 760px) {
-  .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, calc(100svh - 100px)); margin: 0 auto; padding-bottom: 30px; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
+  .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, calc(100svh - 24px)); margin: 0 auto; padding-bottom: 30px; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
   .about, .aboutCopy, .catering, .cateringCopy, .spots { scroll-margin-top: var(--desktop-section-offset); }
   .hero::before { content: ""; position: absolute; z-index: 0; top: 50%; right: -1.5%; width: min(50vw, 680px); aspect-ratio: 1; border: 1px solid rgba(157, 97, 87, .17); border-radius: 50%; background: #f3e8dd; transform: translateY(-50%); }
   .heroCopy, .photoFrame { position: relative; z-index: 1; }
   .heroCopy { padding: 50px 0; text-align: left; }
   .heroCopy { max-width: 600px; }
+  .heroBrand { width: clamp(170px, 17vw, 220px); margin: 0 0 32px; }
   .heroEyebrow {
     display: flex;
     align-items: center;
@@ -113,6 +116,7 @@
   .cateringPhoto { min-height: 500px; }
   .cateringCopy { padding: 62px clamp(32px, 7vw, 100px); align-self: center; }
   .cateringActions { justify-content: flex-start; margin-left: 0; }
+  .aboutCopy > a:global(.action) { margin-left: 0; }
   .spots { padding-inline: max(40px, calc((100vw - 1320px) / 2)); }
   .spotsHead, .spotGrid { width: 100%; }
   .spotGrid { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -128,16 +132,17 @@
     width: calc(100% - 32px);
     margin: 14px auto 0;
     padding: 0 0 32px;
-    min-height: calc(100svh - 132px);
+    min-height: calc(100svh - 30px);
     display: flex;
     flex-direction: column;
     gap: 0;
   }
   .heroCopy { display: contents; }
+  .heroBrand { order: 0; width: min(76vw, 290px); margin: 0 auto 14px; }
   .hero h1 {
     position: absolute;
     z-index: 4;
-    top: 24px;
+    top: clamp(128px, 38vw, 144px);
     left: 0;
     width: 100%;
     color: var(--cream);
@@ -178,6 +183,7 @@
     flex: 0 0 calc((min(100vw - 32px, 360px) - 10px) / 2);
     padding-inline: 8px;
   }
+  .cateringActions { justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
