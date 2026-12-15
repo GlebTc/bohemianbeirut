@@ -20,7 +20,8 @@ const EXPLORE_LINKS = [
 export default function SiteNavigation() {
   const pathname = usePathname();
   const [exploreOpen, setExploreOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(pathname === "/menu");
+  const [heroActionsHaveLeft, setHeroActionsHaveLeft] = useState(pathname === "/menu");
+  const [hasScrolled, setHasScrolled] = useState(false);
   const navigationRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const exploreOpenRef = useRef(false);
@@ -34,19 +35,19 @@ export default function SiteNavigation() {
 
   useLayoutEffect(() => {
     if (pathname === "/menu") {
-      setIsVisible(true);
+      setHeroActionsHaveLeft(true);
       return;
     }
 
     const ctaRow = document.getElementById("hero-actions");
     if (!ctaRow) {
-      setIsVisible(false);
+      setHeroActionsHaveLeft(false);
       return;
     }
 
     const updateFromCtaPosition = () => {
       const shouldShow = ctaRow.getBoundingClientRect().bottom <= 0;
-      setIsVisible(shouldShow);
+      setHeroActionsHaveLeft(shouldShow);
       if (!shouldShow && exploreOpenRef.current) dismissExplore();
     };
     const observer = new IntersectionObserver(updateFromCtaPosition, { root: null, threshold: 0 });
@@ -66,6 +67,19 @@ export default function SiteNavigation() {
       window.removeEventListener("resize", updateFromCtaPosition);
     };
   }, [dismissExplore, pathname]);
+
+  useLayoutEffect(() => {
+    const updateScrollSurface = () => setHasScrolled(window.scrollY > 0);
+    updateScrollSurface();
+    window.addEventListener("scroll", updateScrollSurface, { passive: true });
+    window.addEventListener("pageshow", updateScrollSurface);
+    window.addEventListener("popstate", updateScrollSurface);
+    return () => {
+      window.removeEventListener("scroll", updateScrollSurface);
+      window.removeEventListener("pageshow", updateScrollSurface);
+      window.removeEventListener("popstate", updateScrollSurface);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!exploreOpen) return;
@@ -103,14 +117,15 @@ export default function SiteNavigation() {
       if (exploreOpenRef.current) navigationRef.current?.querySelector<HTMLAnchorElement>("#mobile-explore-panel a")?.focus();
     });
   };
+  const actionsVisible = isMenu || heroActionsHaveLeft;
 
   return (
     <nav
       ref={navigationRef}
-      className={`${styles.mobileNavigation} ${isMenu ? styles.menuNavigation : ""} ${isVisible ? styles.visible : ""}`}
+      className={`${styles.mobileNavigation} ${isMenu ? styles.menuNavigation : ""} ${styles.visible} ${hasScrolled ? styles.scrolled : ""}`}
       aria-label="Site navigation"
-      aria-hidden={!isVisible}
-      inert={!isVisible}
+      aria-hidden={false}
+      inert={false}
     >
       <div className={`${styles.topBar} ${isMenu ? styles.menuTopBar : ""}`}>
         <nav className={styles.desktopLinks} aria-label="Explore the restaurant">
@@ -134,7 +149,7 @@ export default function SiteNavigation() {
             <Image src="/brand/wordmark.svg" alt="" width={350} height={129} priority />
           </Link>
         )}
-        <div className={styles.actions}>
+        <div className={`${styles.actions} ${actionsVisible ? styles.actionsReady : ""}`} aria-hidden={!actionsVisible} inert={!actionsVisible}>
           {!isMenu && <Link className={`action actionFilled actionCompact ${styles.menuLink}`} href="/menu" onClick={() => dismissExplore()}><span className="actionLabel">Menu</span></Link>}
           <a className={`action ${isMenu ? "actionFilled" : "actionOutlined"} actionCompact`} href={restaurant.phoneLink} aria-label="Call Bohemian Beirut" onClick={() => dismissExplore()}>
             <span className="actionLabel">Call</span>

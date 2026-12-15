@@ -78,7 +78,7 @@
 }
 
 @media (min-width: 760px) {
-  .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, calc(100svh - 24px)); margin: 0 auto; padding-bottom: 30px; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
+  .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, 100svh); margin: 0 auto; padding-bottom: 30px; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
   .about, .aboutCopy, .catering, .cateringCopy, .spots { scroll-margin-top: var(--desktop-section-offset); }
   .hero::before { content: ""; position: absolute; z-index: 0; top: 50%; right: -1.5%; width: min(50vw, 680px); aspect-ratio: 1; border: 1px solid rgba(157, 97, 87, .17); border-radius: 50%; background: #f3e8dd; transform: translateY(-50%); }
   .heroCopy, .photoFrame { position: relative; z-index: 1; }
@@ -115,8 +115,7 @@
   .catering { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
   .cateringPhoto { min-height: 500px; }
   .cateringCopy { padding: 62px clamp(32px, 7vw, 100px); align-self: center; }
-  .cateringActions { justify-content: flex-start; margin-left: 0; }
-  .aboutCopy > a:global(.action) { margin-left: 0; }
+  .cateringActions { justify-content: center; margin-inline: auto; }
   .spots { padding-inline: max(40px, calc((100vw - 1320px) / 2)); }
   .spotsHead, .spotGrid { width: 100%; }
   .spotGrid { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -130,9 +129,9 @@
 @media (max-width: 759px) {
   .hero {
     width: calc(100% - 32px);
-    margin: 14px auto 0;
+    margin: calc(var(--mobile-topbar-height) + 14px) auto 0;
     padding: 0 0 32px;
-    min-height: calc(100svh - 30px);
+    min-height: calc(100svh - var(--mobile-topbar-height) - 14px);
     display: flex;
     flex-direction: column;
     gap: 0;

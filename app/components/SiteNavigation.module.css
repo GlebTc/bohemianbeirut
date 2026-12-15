@@ -5,12 +5,12 @@
   right: 0;
   left: 0;
   display: block;
-  background: var(--cream);
+  background: transparent;
   opacity: 0;
   transform: translateY(-10px);
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 360ms cubic-bezier(.22, .61, .36, 1), transform 360ms cubic-bezier(.22, .61, .36, 1), visibility 360ms ease;
+  transition: background-color 240ms ease, opacity 360ms cubic-bezier(.22, .61, .36, 1), transform 360ms cubic-bezier(.22, .61, .36, 1), visibility 360ms ease;
 }
 
 .visible { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; }
@@ -22,7 +22,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--cream);
+  background: transparent;
+  transition: background-color 240ms ease;
 }
 .topBar::after {
   content: "";
@@ -34,33 +35,42 @@
   width: 0;
   margin: auto;
   background: rgba(63, 88, 80, .28);
-  transition: width 360ms cubic-bezier(.22, .61, .36, 1);
+  opacity: 0;
+  transition: width 240ms ease, opacity 180ms ease;
 }
-.visible .topBar::after { width: 100%; }
+.scrolled { background: var(--cream); }
+.scrolled .topBar { background: var(--cream); }
+.scrolled .topBar::after { width: 100%; opacity: 1; }
 .desktopLinks { display: flex; align-items: center; gap: 24px; }
 .desktopLinks a { min-height: 44px; display: inline-flex; align-items: center; color: var(--green); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(63, 88, 80, .45); }
 .actions { display: flex; align-items: center; gap: 10px; }
 .actions > :global(.action) { width: 86px; flex: 0 0 86px; min-height: 48px; padding-inline: 12px; }
 .menuLink { width: 86px; flex: 0 0 86px; }
 .hamburger { display: none; }
-.actions { opacity: 0; transform: translateY(-4px); transition: opacity 220ms ease 90ms, transform 220ms ease 90ms; }
-.visible .actions { opacity: 1; transform: translateY(0); }
+.explorePanel { display: none; }
+.actions { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-4px); transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease; }
+.actionsReady { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
 @media (hover: hover) { .desktopLinks a:hover { color: #273d35; } }
 
 @media (max-width: 759px) {
   .mobileNavigation {
+    display: block;
     padding-top: env(safe-area-inset-top, 0px);
-    transform: translateY(calc(-100% - 2px));
+    transform: translateY(0);
   }
+  .menuNavigation { display: block; }
 
-  .visible { transform: translateY(0); }
+  .visible { opacity: 1; visibility: visible; pointer-events: auto; }
 
   .topBar {
     min-height: 56px;
     padding: 0 16px;
+    background: var(--cream);
   }
+  .mobileNavigation { background: var(--cream); }
+  .topBar::after { width: 100%; opacity: 1; }
   .desktopLinks { display: none; }
-  .visible .actions { transition: none; }
+  .actionsReady { transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease; }
   .actions > :global(.action) { min-height: 44px; }
 
   .menuTopBar {
@@ -114,6 +124,7 @@
   .actions > :global(.action) { width: 86px; flex: 0 0 86px; min-width: 86px; min-height: 44px; padding-inline: 12px; }
 
   .explorePanel {
+    display: block;
     position: absolute;
     top: 100%;
     right: 0;
@@ -157,6 +168,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobileNavigation, .hamburgerIcon i, .actions, .topBar::after { transition: none; }
+  .mobileNavigation, .topBar, .hamburgerIcon i, .actions, .topBar::after { transition: none; }
   .explorePanel { transition: none; transform: none; }
 }
