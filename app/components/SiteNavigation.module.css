@@ -74,18 +74,16 @@
 
   .actions { display: flex; align-items: center; gap: 10px; }
   .menuLink {
-    min-width: 60px;
+    width: 86px;
+    flex: 0 0 86px;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--green);
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    padding: 0 10px;
+    text-decoration: none;
   }
-  .actions > :global(.action) { min-width: 86px; min-height: 44px; padding-inline: 12px; }
+  .actions > :global(.action) { width: 86px; flex: 0 0 86px; min-width: 86px; min-height: 44px; padding-inline: 12px; }
 
   .explorePanel {
     position: absolute;
@@ -118,9 +116,9 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .hamburger:active, .menuLink:active, .exploreLinks a:active { background: rgba(63, 88, 80, .1); }
+  .hamburger:active, .exploreLinks a:active { background: rgba(63, 88, 80, .1); }
   @media (hover: hover) {
-    .hamburger:hover, .menuLink:hover { background: rgba(63, 88, 80, .07); }
+    .hamburger:hover { background: rgba(63, 88, 80, .07); }
     .exploreLinks a:hover { color: #273d35; }
   }
 }

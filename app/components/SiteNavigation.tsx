@@ -130,7 +130,7 @@ export default function SiteNavigation() {
           </Link>
         )}
         <div className={styles.actions}>
-          {!isMenu && <Link className={styles.menuLink} href="/menu" onClick={() => dismissExplore()}>Menu</Link>}
+          {!isMenu && <Link className={`action actionOutlined actionCompact ${styles.menuLink}`} href="/menu" onClick={() => dismissExplore()}><span className="actionLabel">Menu</span></Link>}
           <a className="action actionFilled actionCompact" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut" onClick={() => dismissExplore()}>
             <span className="actionLabel">Call</span>
           </a>

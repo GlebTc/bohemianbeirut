@@ -13,8 +13,10 @@ export default function SiteHeader({ home = false, menuPage = false }: { home?: 
       <nav className={styles.sectionLinks} aria-label="Explore the restaurant">
         <Link href="/#about">About</Link><Link href="/#catering">Catering</Link><Link href="/#other-spots">Other spots</Link>
       </nav>
-      <Link className={styles.menuLink} href="/menu">Menu</Link>
-      <a className={`action actionFilled actionCompact ${styles.headerCall}`} href={restaurant.phoneLink} aria-label="Call Bohemian Beirut"><span className="actionLabel">Call</span></a>
+      <div className={styles.headerActions}>
+        <Link className={`action actionOutlined actionCompact ${styles.headerAction}`} href="/menu"><span className="actionLabel">Menu</span></Link>
+        <a className={`action actionFilled actionCompact ${styles.headerAction} ${styles.headerCall}`} href={restaurant.phoneLink} aria-label="Call Bohemian Beirut"><span className="actionLabel">Call</span></a>
+      </div>
     </header>
   );
 }

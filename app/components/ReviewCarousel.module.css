@@ -8,7 +8,7 @@
 .slide blockquote { max-width: 27ch; margin: 0 auto; font-family: var(--serif); font-size: clamp(25px, 4.2vw, 43px); line-height: 1.25; }
 .slide figcaption { margin-top: 19px; color: #f0aeaa; font-size: 14px; }
 .controls { min-height: 48px; margin-top: 14px; display: flex; justify-content: center; align-items: center; gap: 22px; }
-.arrow { min-height: 44px; padding: 0 10px; border: 1px solid rgba(250,242,232,.55); border-radius: 7px; color: var(--cream); background: transparent; font: 600 12px/1 Arial, Helvetica, sans-serif; cursor: pointer; transition: background-color var(--motion-quick) var(--ease-brand), border-color var(--motion-quick) var(--ease-brand); }
+.arrow { width: 72px; min-height: 44px; padding: 0 8px; border: 1px solid rgba(250,242,232,.55); border-radius: 7px; color: var(--cream); background: transparent; font: 600 12px/1 Arial, Helvetica, sans-serif; cursor: pointer; transition: background-color var(--motion-quick) var(--ease-brand), border-color var(--motion-quick) var(--ease-brand); }
 .arrow:disabled { opacity: .45; cursor: default; }
 .position { min-width: 52px; color: rgba(250,242,232,.82); font-size: 13px; font-variant-numeric: tabular-nums; }
 .more { margin-top: 8px; }
