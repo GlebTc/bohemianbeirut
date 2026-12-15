@@ -38,7 +38,7 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
-.headerCall { min-height: 48px; margin-left: 10px; flex: 0 0 auto; }
+.headerCall { min-height: 44px; margin-left: 10px; flex: 0 0 auto; }
 @media (hover: hover) { .sectionLinks a:hover, .menuLink:hover { color: #273d35; text-decoration: underline; text-underline-offset: 4px; } }
 
 @media (min-width: 760px) {

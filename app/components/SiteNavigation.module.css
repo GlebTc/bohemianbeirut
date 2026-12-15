@@ -86,7 +86,6 @@
     text-underline-offset: 4px;
   }
   .actions > :global(.action) { min-width: 86px; min-height: 44px; padding-inline: 12px; }
-  .actions > :global(.action) :global(.actionIcon) { width: 16px; height: 16px; flex-basis: 16px; }
 
   .explorePanel {
     position: absolute;

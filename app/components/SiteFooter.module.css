@@ -50,7 +50,7 @@
   gap: 0 16px;
 }
 
-.columns a {
+.columns a:not(:global(.action)) {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -60,6 +60,11 @@
   text-decoration: underline;
   text-underline-offset: 4px;
   transition: color var(--motion-quick) var(--ease-brand);
+}
+
+.columns a:global(.action) {
+  width: fit-content;
+  text-decoration: none;
 }
 
 .hours {
@@ -92,6 +97,13 @@
 
 .exploreLinks a {
   white-space: nowrap;
+  gap: 7px;
+}
+
+.socialIcon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
 }
 
 .base {
@@ -151,17 +163,17 @@
 }
 
 @media (hover: hover) {
-  .columns a:hover {
+  .columns a:not(:global(.action)):hover {
     color: #f0aeaa;
   }
 }
 
-.columns a:active {
+.columns a:not(:global(.action)):active {
   color: #f0aeaa;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .columns a {
+  .columns a:not(:global(.action)) {
     transition: none;
   }
 }

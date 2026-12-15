@@ -17,7 +17,11 @@ function cancelActiveScroll() {
 }
 
 export function scrollToSection(target: HTMLElement, callbacks?: { onComplete?: () => void; onInterrupt?: () => void }) {
-  cancelActiveScroll();
+  // Replacing one programmatic jump with another should not expose an
+  // intermediate active section to the caller. Manual input still interrupts
+  // through cancelActiveScroll and invokes the prior onInterrupt callback.
+  activeCallbacks = null;
+  clearActiveScroll();
   activeCallbacks = callbacks ?? null;
 
   const complete = () => {
@@ -39,7 +43,7 @@ export function scrollToSection(target: HTMLElement, callbacks?: { onComplete?: 
     return;
   }
 
-  const duration = Math.min(1250, Math.max(360, Math.abs(distance) * 0.48));
+  const duration = Math.min(700, Math.max(200, Math.abs(distance) * 0.4));
   let startTime: number | null = null;
 
   const interrupt = () => cancelActiveScroll();

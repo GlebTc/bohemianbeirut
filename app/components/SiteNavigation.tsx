@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import PhoneIcon from "./PhoneIcon";
 import { scrollToSection } from "../scroll-to-section";
 import { restaurant } from "../site-info";
 import styles from "./SiteNavigation.module.css";
@@ -132,8 +131,8 @@ export default function SiteNavigation() {
         )}
         <div className={styles.actions}>
           {!isMenu && <Link className={styles.menuLink} href="/menu" onClick={() => dismissExplore()}>Menu</Link>}
-          <a className="action actionPrimary" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut" onClick={() => dismissExplore()}>
-            <PhoneIcon /><span>Call</span>
+          <a className="action actionFilled actionCompact" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut" onClick={() => dismissExplore()}>
+            <span className="actionLabel">Call</span>
           </a>
         </div>
       </div>

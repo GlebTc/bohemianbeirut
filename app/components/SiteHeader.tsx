@@ -1,5 +1,4 @@
 import Link from "next/link";
-import PhoneIcon from "./PhoneIcon";
 import { restaurant } from "../site-info";
 import styles from "./SiteHeader.module.css";
 
@@ -15,7 +14,7 @@ export default function SiteHeader({ home = false, menuPage = false }: { home?: 
         <Link href="/#about">About</Link><Link href="/#catering">Catering</Link><Link href="/#other-spots">Other spots</Link>
       </nav>
       <Link className={styles.menuLink} href="/menu">Menu</Link>
-      <a className={`action actionPrimary ${styles.headerCall}`} href={restaurant.phoneLink} aria-label="Call Bohemian Beirut"><PhoneIcon /><span>Call</span></a>
+      <a className={`action actionFilled actionCompact ${styles.headerCall}`} href={restaurant.phoneLink} aria-label="Call Bohemian Beirut"><span className="actionLabel">Call</span></a>
     </header>
   );
 }

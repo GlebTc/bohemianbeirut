@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import HeroVisual from "./components/HeroVisual";
-import PhoneIcon from "./components/PhoneIcon";
 import SiteHeader from "./components/SiteHeader";
 import ReviewCarousel from "./components/ReviewCarousel";
 import { restaurant } from "./site-info";
@@ -17,8 +16,8 @@ export default function Home() {
           <h1 id="hero-title"><span>Never</span>{" "}<span>Leave</span>{" "}<span>Empty</span></h1>
           <p className={styles.descriptor}>Made for sharing, with a place at the table for everyone.</p>
           <div className={styles.actions} id="hero-actions">
-            <Link className="action actionPrimary" href="/menu">Menu</Link>
-            <a className="action actionSecondary" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut"><PhoneIcon /><span>Call</span></a>
+            <Link className="action actionFilled actionStandard" href="/menu"><span className="actionLabel">Menu</span></Link>
+            <a className="action actionOutlined actionStandard" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut"><span className="actionLabel">Call</span></a>
           </div>
         </div>
         <div className={styles.photoFrame}>
@@ -40,7 +39,7 @@ export default function Home() {
           <h2 id="about-title">The people behind Bohemian Beirut</h2>
           <p>Founded by Maro Al Chamaa and Afsan Ehsani, Bohemian Beirut grew from a love of bringing people together around food.</p>
           <p>With honest hospitality and a true sense of community, they created a place for Dundas and the wider region to gather, slow down, and savour life together.</p>
-          <a className={styles.textLink} href="#visit">Visit us in Dundas</a>
+          <a className="action actionOutlined actionStandard" href="#visit"><span className="actionLabel">Visit us in Dundas</span></a>
         </div>
       </section>
       <section className={styles.catering} id="catering" aria-labelledby="catering-title">
@@ -51,7 +50,7 @@ export default function Home() {
           <p>Our approach to catering is personal. Tell us about your gathering and what matters to you, and we’ll talk through the food together.</p>
           <p className={styles.prep}>When you call, tell us your date, guest count, and any dietary preferences.</p>
           <div className={styles.cateringActions}>
-            <a className="action actionPrimary" href={restaurant.phoneLink}><PhoneIcon /><span>Call about catering</span></a>
+            <a className="action actionFilled actionStandard" href={restaurant.phoneLink}><span className="actionLabel">Call about catering</span></a>
           </div>
         </div>
       </section>
@@ -61,14 +60,14 @@ export default function Home() {
         <div className={styles.spotGrid}>
           <article className={styles.spot}>
             <div className={styles.poster}><Image src="/images/original/maros-bistro.jpg" alt="Maro’s Bistro poster" width={800} height={800} loading="lazy" /></div>
-            <div className={styles.spotCaption}><h3>Maro’s Bistro</h3><a className={styles.spotAddress} href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Maro’s Bistro, 135 Kerr St, Oakville, Ontario")}`} target="_blank" rel="noreferrer">135 Kerr St, Oakville, Ontario</a><a href="https://www.marosbistro.com/" target="_blank" rel="noreferrer">Explore Maro’s Bistro <span aria-hidden="true">↗</span></a></div>
+            <div className={styles.spotCaption}><h3>Maro’s Bistro</h3><a className={styles.spotAddress} href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Maro’s Bistro, 135 Kerr St, Oakville, Ontario")}`} target="_blank" rel="noreferrer">135 Kerr St, Oakville, Ontario</a><a className="action actionOutlined actionStandard" href="https://www.marosbistro.com/" target="_blank" rel="noreferrer"><span className="actionLabel">Explore Maro’s Bistro</span></a></div>
           </article>
           <article className={styles.spot}>
             <div className={styles.poster}><Image src="/images/original/raz.jpg" alt="Raz restaurant poster" width={800} height={800} loading="lazy" /></div>
             <div className={styles.spotCaption}>
               <h3>Raz</h3>
               <a className={styles.spotAddress} href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("Raz, 65 King St W, Dundas, Ontario")}`} target="_blank" rel="noopener noreferrer">65 King St W, Dundas, Ontario</a>
-              <a href="https://razdundas.ca/" target="_blank" rel="noopener noreferrer">Explore Raz <span aria-hidden="true">↗</span></a>
+              <a className="action actionOutlined actionStandard" href="https://razdundas.ca/" target="_blank" rel="noopener noreferrer"><span className="actionLabel">Explore Raz</span></a>
             </div>
           </article>
         </div>

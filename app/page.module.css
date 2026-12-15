@@ -40,15 +40,14 @@
 .tableMoment h2 { max-width: 1000px; margin: 0; padding: 30px 20px; color: var(--cream); font: 500 clamp(33px, 8vw, 64px)/1.04 var(--serif); letter-spacing: -.045em; text-align: center; animation: phrase-arrive var(--motion-panel) var(--ease-brand) both; }
 .mobileOnly { display: initial; }
 @keyframes phrase-arrive { from { opacity: .6; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
-.about { padding: 0 20px 56px; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; scroll-margin-top: var(--home-section-offset); }
+.about { padding: 40px 20px 48px; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; scroll-margin-top: var(--home-section-offset); }
 .aboutArt { width: min(65%, 290px); margin: 0 auto; }
 .aboutArt img { display: block; width: 100%; height: auto; }
 .aboutCopy { max-width: 580px; scroll-margin-top: var(--home-section-offset); }
 .aboutCopy .eyebrow, .aboutCopy h2 { text-align: center; }
 .aboutCopy h2, .cateringCopy h2, .spotsHead h2 { margin: 0; color: var(--green); font: 500 clamp(37px, 10vw, 56px)/1 var(--serif); letter-spacing: -.05em; }
 .aboutCopy > p:not(.eyebrow), .cateringCopy > p:not(.eyebrow) { color: var(--plum); font-size: 15px; line-height: 1.7; }
-.aboutCopy .textLink { display: inline-flex; min-height: 44px; align-items: center; margin-top: 10px; color: var(--green); }
-.textLink { text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color var(--motion-quick) var(--ease-brand); }
+.aboutCopy a:global(.action) { margin-top: 10px; }
 .catering { display: grid; grid-template-columns: minmax(0, 1fr); background: #f3e3d3; scroll-margin-top: var(--home-section-offset); }
 .cateringPhoto, .cateringCopy { min-width: 0; }
 .cateringPhoto { min-height: 270px; background: linear-gradient(0deg, rgba(35,28,27,.08), rgba(35,28,27,.08)), url("/images/original/catering.jpg") center 52% / cover; }
@@ -69,10 +68,11 @@
 .spotCaption { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .spot h3 { margin: 0 0 8px; color: var(--green); font: 500 27px/1.05 var(--serif); }
 .spot p { margin: 0 0 12px; font-size: 15px; line-height: 1.55; }
-.spot a { max-width: 100%; min-height: 44px; display: inline-flex; align-items: center; color: var(--green); font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+.spot a:not(:global(.action)) { max-width: 100%; min-height: 44px; display: inline-flex; align-items: center; color: var(--green); font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+.spot a:global(.action) { width: min(100%, 220px); min-height: 48px; }
 .spot a.spotAddress { color: #625c61; font-size: 14px; font-weight: 400; line-height: 1.5; text-align: center; }
 @media (hover: hover) {
-  .textLink:hover, .spot a:hover { color: #273d35; text-decoration-thickness: 2px; }
+  .spot a.spotAddress:hover { color: #273d35; text-decoration-thickness: 2px; }
 }
 
 @media (min-width: 760px) {
@@ -101,12 +101,12 @@
   .desktopBreak { display: block; }
   .descriptor { max-width: 410px; margin: 23px 0 30px; color: #554d58; font-size: 17px; line-height: 1.6; }
   .actions { max-width: 340px; margin-inline: 0; justify-content: flex-start; gap: 12px; }
-  .actions > :global(.action) { flex: initial; }
+  .actions > :global(.action) { flex: 1 1 0; }
   .photoFrame { aspect-ratio: 1 / 1.08; border-radius: 50% 50% 0 0 / 18% 18% 0 0; box-shadow: 0 24px 60px rgba(45, 46, 38, .16); }
   .tableMoment { min-height: 430px; }
   .tablePhoto { object-position: 50% 53%; }
   .mobileOnly { display: none; }
-  .about { padding: 0 max(40px, calc((100vw - 1320px) / 2)) 90px; grid-template-columns: .9fr 1.1fr; gap: 65px; }
+  .about { padding: 64px max(40px, calc((100vw - 1320px) / 2)); grid-template-columns: .9fr 1.1fr; gap: 65px; }
   .aboutArt { width: 100%; max-width: 430px; }
   .aboutCopy .eyebrow, .aboutCopy h2, .cateringCopy .eyebrow, .cateringCopy h2, .spotsHead { text-align: left; }
   .catering { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
@@ -174,7 +174,7 @@
   .actions > :global(.action) {
     width: calc((min(100vw - 32px, 360px) - 10px) / 2);
     min-width: 0;
-    min-height: 50px;
+    min-height: 48px;
     flex: 0 0 calc((min(100vw - 32px, 360px) - 10px) / 2);
     padding-inline: 8px;
   }
@@ -182,5 +182,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tableMoment h2 { animation: none; }
-  .textLink { transition: none; }
 }
