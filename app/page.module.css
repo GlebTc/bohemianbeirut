@@ -83,7 +83,7 @@
   .heroCopy, .photoFrame { position: relative; z-index: 1; }
   .heroCopy { padding: 50px 0; text-align: left; }
   .heroCopy { max-width: 600px; }
-  .heroBrand { width: clamp(170px, 17vw, 220px); margin: 0 0 32px; }
+  .heroBrand { display: none; }
   .heroEyebrow {
     display: flex;
     align-items: center;

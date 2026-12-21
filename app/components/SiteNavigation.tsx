@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { scrollToSection } from "../scroll-to-section";
 import { restaurant } from "../site-info";
 import styles from "./SiteNavigation.module.css";
@@ -117,6 +117,17 @@ export default function SiteNavigation() {
       if (exploreOpenRef.current) navigationRef.current?.querySelector<HTMLAnchorElement>("#mobile-explore-panel a")?.focus();
     });
   };
+
+  const goHome = (event: MouseEvent<HTMLAnchorElement>) => {
+    dismissExplore();
+    if (pathname !== "/") return;
+    event.preventDefault();
+    if (window.location.hash || window.location.search) {
+      window.history.pushState(window.history.state, "", "/");
+    }
+    scrollToSection(document.body);
+  };
+
   const actionsVisible = isMenu || heroActionsHaveLeft;
 
   return (
@@ -128,11 +139,16 @@ export default function SiteNavigation() {
       inert={false}
     >
       <div className={`${styles.topBar} ${isMenu ? styles.menuTopBar : ""}`}>
-        <nav className={styles.desktopLinks} aria-label="Explore the restaurant">
-          <Link href="/#about">About</Link>
-          <Link href="/#catering">Catering</Link>
-          <Link href="/#other-spots">Other spots</Link>
-        </nav>
+        <div className={styles.desktopLead}>
+          <Link className={styles.desktopBrand} href="/" aria-label="Bohemian Beirut home" onClick={goHome}>
+            <Image src="/brand/wordmark.svg" alt="" width={350} height={129} priority />
+          </Link>
+          <nav className={styles.desktopLinks} aria-label="Explore the restaurant">
+            <Link href="/#about">About</Link>
+            <Link href="/#catering">Catering</Link>
+            <Link href="/#other-spots">Other spots</Link>
+          </nav>
+        </div>
         <button
           ref={toggleRef}
           className={styles.hamburger}

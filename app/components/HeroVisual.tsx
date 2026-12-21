@@ -56,7 +56,6 @@ export default function HeroVisual() {
   const [incomingPhoto, setIncomingPhoto] = useState<number | null>(null);
   const [isOpening, setIsOpening] = useState(false);
   const [isSnapping, setIsSnapping] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
 
   const clearRevealTimer = () => {
     if (revealTimerRef.current !== null) {
@@ -174,14 +173,14 @@ export default function HeroVisual() {
   }, [currentPhoto, incomingPhoto, showPhoto]);
 
   useEffect(() => {
-    if (!motionPreferenceChecked || prefersReducedMotion || isPaused || incomingPhoto !== null) return;
+    if (!motionPreferenceChecked || prefersReducedMotion || incomingPhoto !== null) return;
     rotationTimerRef.current = window.setTimeout(() => {
       showPhoto(currentPhotoRef.current + 1);
     }, CAROUSEL_INTERVAL_MS);
     return () => {
       if (rotationTimerRef.current !== null) window.clearTimeout(rotationTimerRef.current);
     };
-  }, [currentPhoto, incomingPhoto, isPaused, motionPreferenceChecked, prefersReducedMotion, showPhoto]);
+  }, [currentPhoto, incomingPhoto, motionPreferenceChecked, prefersReducedMotion, showPhoto]);
 
   useEffect(() => () => {
     clearRevealTimer();
@@ -191,9 +190,6 @@ export default function HeroVisual() {
   const latestPhotoIndex = () => queuedPhotoRef.current ?? incomingPhotoRef.current ?? currentPhotoRef.current;
   const current = HERO_PHOTOS[currentPhoto];
   const incoming = incomingPhoto === null ? null : HERO_PHOTOS[incomingPhoto];
-  const previousPhoto = HERO_PHOTOS[(currentPhoto - 1 + HERO_PHOTOS.length) % HERO_PHOTOS.length];
-  const nextPhoto = HERO_PHOTOS[(currentPhoto + 1) % HERO_PHOTOS.length];
-
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
@@ -273,14 +269,6 @@ export default function HeroVisual() {
         </div>
       ))}
       <nav className={styles.sceneNavigation} aria-label="Hero photographs">
-        <button
-          className={styles.sceneArrow}
-          type="button"
-          onClick={() => showPhoto(latestPhotoIndex() - 1, prefersReducedMotion)}
-          aria-label={`Show previous photograph: ${previousPhoto.label}`}
-        >
-          <span aria-hidden="true">‹</span>
-        </button>
         {HERO_PHOTOS.map((photo, index) => (
           <button
             className={styles.sceneDot}
@@ -293,23 +281,6 @@ export default function HeroVisual() {
             <span className={`${styles.dot} ${currentPhoto === index ? styles.activeDot : ""}`} aria-hidden="true" />
           </button>
         ))}
-        <button
-          className={styles.pauseButton}
-          type="button"
-          onClick={() => setIsPaused((paused) => !paused)}
-          aria-label={isPaused ? "Play photograph rotation" : "Pause photograph rotation"}
-          aria-pressed={isPaused}
-        >
-          <span aria-hidden="true">{isPaused ? "▶" : "❚❚"}</span>
-        </button>
-        <button
-          className={styles.sceneArrow}
-          type="button"
-          onClick={() => showPhoto(latestPhotoIndex() + 1, prefersReducedMotion)}
-          aria-label={`Show next photograph: ${nextPhoto.label}`}
-        >
-          <span aria-hidden="true">›</span>
-        </button>
       </nav>
     </div>
   );
