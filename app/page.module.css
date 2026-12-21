@@ -80,7 +80,6 @@
 @media (min-width: 760px) {
   .hero { width: min(calc(100% - clamp(48px, 8vw, 144px)), 1600px); min-height: max(680px, 100svh); margin: 0 auto; padding-bottom: 30px; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 112px); align-items: center; }
   .about, .aboutCopy, .catering, .cateringCopy, .spots { scroll-margin-top: var(--desktop-section-offset); }
-  .hero::before { content: ""; position: absolute; z-index: 0; top: 50%; right: -1.5%; width: min(50vw, 680px); aspect-ratio: 1; border: 1px solid rgba(157, 97, 87, .17); border-radius: 50%; background: #f3e8dd; transform: translateY(-50%); }
   .heroCopy, .photoFrame { position: relative; z-index: 1; }
   .heroCopy { padding: 50px 0; text-align: left; }
   .heroCopy { max-width: 600px; }

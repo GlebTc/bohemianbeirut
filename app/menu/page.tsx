@@ -1,7 +1,7 @@
 import SiteHeader from "../components/SiteHeader";
 import MenuSectionNavigation from "./MenuSectionNavigation";
 import { restaurant } from "../site-info";
-import { sectionsForView, type MenuItem, type MenuSection, type MenuView } from "./menu-data";
+import { MENU_GRATUITY_NOTE, sectionsForView, type MenuItem, type MenuSection, type MenuView } from "./menu-data";
 import styles from "./menu.module.css";
 
 type Props = { searchParams: Promise<{ view?: string }> };
@@ -45,6 +45,7 @@ function MenuContents({ sections }: { sections: MenuSection[] }) {
         {section.items.map((item) => <MenuItemRow item={item} key={item.name} />)}
       </section>
     ))}
+    <p className={styles.menuNote}>{MENU_GRATUITY_NOTE}</p>
     <div className={styles.orderCall}><a className="action actionFilled actionCompact" href={restaurant.phoneLink}><span className="actionLabel">Call to order</span></a></div>
   </div>;
 }

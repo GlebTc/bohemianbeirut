@@ -91,6 +91,7 @@
 .winePrice { min-width: 67px; display: flex; align-items: baseline; gap: 7px; }
 .wineSize { color: #625c61; font-size: 11px; }
 .winePrice .price { font-size: 14px; }
+.menuNote { margin: 28px 0 0; color: #625c61; font-size: 14px; line-height: 1.55; }
 .orderCall { padding: 21px 0 0; }
 .orderCall a { width: 100%; }
 @media (hover: hover) {

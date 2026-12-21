@@ -1,5 +1,6 @@
 let activeFrame: number | null = null;
 let removeInterruptListeners: (() => void) | null = null;
+let restoreScrollBehavior: (() => void) | null = null;
 let activeCallbacks: { onComplete?: () => void; onInterrupt?: () => void } | null = null;
 
 function clearActiveScroll() {
@@ -7,6 +8,8 @@ function clearActiveScroll() {
   activeFrame = null;
   removeInterruptListeners?.();
   removeInterruptListeners = null;
+  restoreScrollBehavior?.();
+  restoreScrollBehavior = null;
 }
 
 function cancelActiveScroll() {
@@ -14,6 +17,14 @@ function cancelActiveScroll() {
   activeCallbacks = null;
   clearActiveScroll();
   callbacks?.onInterrupt?.();
+}
+
+function easeInOutCosine(progress: number) {
+  return 0.5 - 0.5 * Math.cos(Math.PI * progress);
+}
+
+function scrollDuration(distance: number) {
+  return Math.min(1200, Math.max(380, 240 + Math.abs(distance) * 0.22));
 }
 
 export function scrollToSection(target: HTMLElement, callbacks?: { onComplete?: () => void; onInterrupt?: () => void }) {
@@ -43,7 +54,14 @@ export function scrollToSection(target: HTMLElement, callbacks?: { onComplete?: 
     return;
   }
 
-  const duration = Math.min(700, Math.max(200, Math.abs(distance) * 0.4));
+  const root = document.documentElement;
+  const previousScrollBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  restoreScrollBehavior = () => {
+    root.style.scrollBehavior = previousScrollBehavior;
+  };
+
+  const duration = scrollDuration(distance);
   let startTime: number | null = null;
 
   const interrupt = () => cancelActiveScroll();
@@ -64,11 +82,9 @@ export function scrollToSection(target: HTMLElement, callbacks?: { onComplete?: 
   const animate = (timestamp: number) => {
     if (startTime === null) startTime = timestamp;
     const progress = Math.min((timestamp - startTime) / duration, 1);
-    const eased = progress < 0.5
-      ? 4 * progress * progress * progress
-      : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+    const nextTop = progress < 1 ? start + distance * easeInOutCosine(progress) : destination;
 
-    window.scrollTo({ top: start + distance * eased, behavior: "instant" });
+    window.scrollTo({ top: nextTop, behavior: "instant" });
     if (progress < 1) activeFrame = window.requestAnimationFrame(animate);
     else complete();
   };

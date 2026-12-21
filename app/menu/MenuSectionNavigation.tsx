@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { scrollToSection } from "../scroll-to-section";
-import type { MenuSection, MenuView } from "./menu-data";
+import { resolveMenuSectionId, type MenuSection, type MenuView } from "./menu-data";
 import styles from "./menu.module.css";
 
 type Props = { view: MenuView; sections: MenuSection[] };
@@ -70,7 +70,7 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
       if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) releaseJump();
     };
     const onPopState = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      const id = resolveMenuSectionId(decodeURIComponent(window.location.hash.slice(1)));
       const target = ids.includes(id) ? document.getElementById(id) : null;
       if (!target) {
         jumpingToRef.current = null;
@@ -89,7 +89,7 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-menu-category]") : null;
       if (!link) return;
-      const id = decodeURIComponent(new URL(link.href).hash.slice(1));
+      const id = resolveMenuSectionId(decodeURIComponent(new URL(link.href).hash.slice(1)));
       const target = document.getElementById(id);
       if (!target) return;
       event.preventDefault();
@@ -105,7 +105,7 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
       });
     };
 
-    const initialHash = decodeURIComponent(window.location.hash.slice(1));
+    const initialHash = resolveMenuSectionId(decodeURIComponent(window.location.hash.slice(1)));
     if (ids.includes(initialHash)) {
       const target = document.getElementById(initialHash);
       if (target) {
@@ -145,7 +145,7 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
   const viewChoices = (
     <div className={styles.viewChoices} role="group" aria-label="Menu type">
       <Link className={view === "food" ? styles.activeView : styles.viewChoice} href="/menu#lunch" scroll={false} aria-current={view === "food" ? "page" : undefined}>Food</Link>
-      <Link className={view === "drinks" ? styles.activeView : styles.viewChoice} href="/menu?view=drinks#cold-drinks" scroll={false} aria-current={view === "drinks" ? "page" : undefined}>Drinks</Link>
+      <Link className={view === "drinks" ? styles.activeView : styles.viewChoice} href="/menu?view=drinks#hot-drinks" scroll={false} aria-current={view === "drinks" ? "page" : undefined}>Drinks</Link>
     </div>
   );
   const categoryChoices = (className: string, key?: string) => (
