@@ -1,5 +1,11 @@
-.visual { position: absolute; inset: 0; overflow: hidden; }
-.photo {
+.visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.visual:focus-visible { outline: 2px solid var(--cream); outline-offset: -4px; }
+.photo, .incoming {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -8,16 +14,19 @@
   object-position: center 51%;
   opacity: 1;
 }
-.current { z-index: 0; clip-path: inset(0); }
-.incoming {
+.incoming { z-index: 0; }
+.door {
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  clip-path: inset(0 0 0 100%);
+  overflow: hidden;
+  transition: transform 850ms ease-in-out;
 }
-.revealing {
-  clip-path: inset(0);
-  transition: clip-path 750ms ease-in-out;
-}
-.idle { z-index: 0; visibility: hidden; }
+.doorLeft { clip-path: inset(0 calc(50% - 1px) 0 0); }
+.doorRight { clip-path: inset(0 0 0 calc(50% - 1px)); }
+.doorOpen.doorLeft { transform: translate3d(-50%, 0, 0); }
+.doorOpen.doorRight { transform: translate3d(50%, 0, 0); }
+.doorSnap { transition: none; }
 .sceneNavigation {
   position: absolute;
   z-index: 3;
@@ -35,7 +44,7 @@
   -webkit-backdrop-filter: blur(7px);
   backdrop-filter: blur(7px);
 }
-.sceneDot {
+.sceneDot, .pauseButton {
   width: 44px;
   height: 44px;
   display: grid;
@@ -46,15 +55,23 @@
   background: transparent;
   cursor: pointer;
 }
+.pauseButton {
+  color: var(--cream);
+  font: 700 11px/1 Arial, sans-serif;
+  letter-spacing: -.08em;
+}
 .sceneArrow { display: none; }
 .dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(250, 242, 232, .76); transition: width 260ms ease, background-color 260ms ease, transform 100ms ease; }
 .activeDot { width: 18px; background: var(--cream); }
 .sceneDot:active .dot { transform: scale(1.35); }
-.sceneDot:focus-visible { outline: 2px solid var(--cream); outline-offset: 1px; }
-@media (hover: hover) { .sceneDot:hover .dot { background: #fff; } }
+.sceneDot:focus-visible, .pauseButton:focus-visible { outline: 2px solid var(--cream); outline-offset: 1px; }
+@media (hover: hover) {
+  .sceneDot:hover .dot { background: #fff; }
+  .pauseButton:hover { color: #fff; }
+}
 
 @media (max-width: 220px) {
-  .sceneDot { width: 28px; }
+  .sceneDot, .pauseButton { width: 28px; }
 }
 
 @media (max-width: 759px) {
@@ -73,7 +90,7 @@
     pointer-events: none;
   }
   .sceneDot { display: none; }
-  .sceneArrow {
+  .sceneArrow, .pauseButton {
     width: 44px;
     height: 44px;
     display: grid;
@@ -89,9 +106,13 @@
     -webkit-backdrop-filter: blur(7px);
     backdrop-filter: blur(7px);
   }
-  .sceneArrow:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .pauseButton {
+    padding: 0;
+    font: 700 11px/1 Arial, sans-serif;
+  }
+  .sceneArrow:focus-visible, .pauseButton:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .revealing, .dot, .sceneArrow { transition: none; }
+  .door, .dot, .sceneArrow, .pauseButton { transition: none; }
 }

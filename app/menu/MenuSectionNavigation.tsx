@@ -168,7 +168,7 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
     <>
       <nav className={styles.menuNavigation} ref={navigationRef} aria-label="Menu navigation">
         {viewChoices}
-        {categoryChoices(styles.categoryChoices, view)}
+        {categoryChoices(`${styles.categoryChoices} ${view === "drinks" ? styles.drinksCategories : styles.foodCategories}`, view)}
       </nav>
       <aside className={styles.desktopIndex} aria-label={`${view === "food" ? "Food" : "Drinks"} menu index`}>
         {viewChoices}

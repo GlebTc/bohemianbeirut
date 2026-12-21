@@ -1,19 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import styles from "./HeroVisual.module.css";
 import { CAROUSEL_INTERVAL_MS, CAROUSEL_REVEAL_MS } from "./carousel-config";
 
 const HERO_PHOTOS = [
-  { src: "/images/hero/scene-1.jpg", alt: "A table filled with Lebanese dishes, ready to share", label: "A table to share" },
-  { src: "/images/hero/scene-2.jpg", alt: "Tasseled pendant lights in the Bohemian Beirut dining room", label: "The dining room" },
-  { src: "/images/hero/scene-3.jpg", alt: "A guest cutting into a plate of Lebanese food", label: "Around the table" },
-  { src: "/images/hero/scene-4.jpg", alt: "Two red cocktails with lime on a wooden table", label: "A taste of Beirut" },
   { src: "/images/hero/scene-5.jpg", alt: "A platter of grilled meat, salad, and shared plates", label: "Made to share" },
+  { src: "/images/hero/scene-1.jpg", alt: "A table filled with Lebanese dishes, ready to share", label: "A table to share" },
+  { src: "/images/hero/scene-4.jpg", alt: "Two red cocktails with lime on a wooden table", label: "A taste of Beirut" },
+  { src: "/images/hero/scene-3.jpg", alt: "A guest cutting into a plate of Lebanese food", label: "Around the table" },
+  { src: "/images/hero/scene-2.jpg", alt: "Tasseled pendant lights in the Bohemian Beirut dining room", label: "The dining room" },
 ] as const;
 
 const PHOTO_SIZES = "(max-width: 759px) calc(100vw - 32px), 48vw";
+const SWIPE_DISTANCE_PX = 40;
 
 async function waitForDecodedImage(image: HTMLImageElement) {
   if (!image.complete || image.naturalWidth === 0) {
@@ -41,21 +42,21 @@ async function waitForDecodedImage(image: HTMLImageElement) {
 }
 
 export default function HeroVisual() {
-  const slotRefs = useRef<[HTMLImageElement | null, HTMLImageElement | null]>([null, null]);
+  const incomingRef = useRef<HTMLImageElement | null>(null);
   const currentPhotoRef = useRef(0);
-  const frontSlotRef = useRef(0);
   const incomingPhotoRef = useRef<number | null>(null);
   const queuedPhotoRef = useRef<number | null>(null);
   const transitionIdRef = useRef(0);
   const revealTimerRef = useRef<number | null>(null);
   const rotationTimerRef = useRef<number | null>(null);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
   const [motionPreferenceChecked, setMotionPreferenceChecked] = useState(false);
   const [currentPhoto, setCurrentPhoto] = useState(0);
-  const [frontSlot, setFrontSlot] = useState(0);
-  const [slotPhotos, setSlotPhotos] = useState<[number, number]>([0, 1]);
   const [incomingPhoto, setIncomingPhoto] = useState<number | null>(null);
-  const [isRevealing, setIsRevealing] = useState(false);
+  const [isOpening, setIsOpening] = useState(false);
+  const [isSnapping, setIsSnapping] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   const clearRevealTimer = () => {
     if (revealTimerRef.current !== null) {
@@ -64,16 +65,21 @@ export default function HeroVisual() {
     }
   };
 
-  const finishReveal = useCallback((nextPhoto: number, backSlot: number, transitionId: number) => {
+  const finishReveal = useCallback((nextPhoto: number, transitionId: number) => {
     if (transitionIdRef.current !== transitionId) return;
+    transitionIdRef.current += 1;
     clearRevealTimer();
     currentPhotoRef.current = nextPhoto;
-    frontSlotRef.current = backSlot;
-    incomingPhotoRef.current = null;
+    setIsSnapping(true);
     setCurrentPhoto(nextPhoto);
-    setFrontSlot(backSlot);
-    setIncomingPhoto(null);
-    setIsRevealing(false);
+    setIsOpening(false);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        incomingPhotoRef.current = null;
+        setIncomingPhoto(null);
+        setIsSnapping(false);
+      });
+    });
   }, []);
 
   const showPhoto = useCallback((nextPhoto: number, immediate = false) => {
@@ -86,14 +92,13 @@ export default function HeroVisual() {
       queuedPhotoRef.current = null;
       currentPhotoRef.current = normalizedPhoto;
       incomingPhotoRef.current = null;
-      setSlotPhotos((currentSlots) => {
-        const nextSlots: [number, number] = [...currentSlots];
-        nextSlots[frontSlotRef.current] = normalizedPhoto;
-        return nextSlots;
-      });
+      setIsSnapping(true);
       setCurrentPhoto(normalizedPhoto);
       setIncomingPhoto(null);
-      setIsRevealing(false);
+      setIsOpening(false);
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => setIsSnapping(false));
+      });
       return;
     }
 
@@ -102,15 +107,9 @@ export default function HeroVisual() {
       return;
     }
 
-    const backSlot = frontSlotRef.current === 0 ? 1 : 0;
     incomingPhotoRef.current = normalizedPhoto;
-    setSlotPhotos((currentSlots) => {
-      const nextSlots: [number, number] = [...currentSlots];
-      nextSlots[backSlot] = normalizedPhoto;
-      return nextSlots;
-    });
     setIncomingPhoto(normalizedPhoto);
-    setIsRevealing(false);
+    setIsOpening(false);
   }, [prefersReducedMotion]);
 
   useEffect(() => {
@@ -127,19 +126,23 @@ export default function HeroVisual() {
 
     const transitionId = transitionIdRef.current + 1;
     transitionIdRef.current = transitionId;
-    const backSlot = frontSlotRef.current === 0 ? 1 : 0;
-    const incomingImage = slotRefs.current[backSlot];
+    const incomingImage = incomingRef.current;
     let cancelled = false;
 
     const startReveal = async () => {
-      if (!incomingImage) return;
+      let image = incomingImage;
+      if (!image) {
+        await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+        image = incomingRef.current;
+      }
+      if (!image) return;
       try {
-        await waitForDecodedImage(incomingImage);
+        await waitForDecodedImage(image);
       } catch {
         if (!cancelled && transitionIdRef.current === transitionId) {
           incomingPhotoRef.current = null;
           setIncomingPhoto(null);
-          setIsRevealing(false);
+          setIsOpening(false);
         }
         return;
       }
@@ -149,9 +152,9 @@ export default function HeroVisual() {
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
           if (cancelled || transitionIdRef.current !== transitionId) return;
-          setIsRevealing(true);
+          setIsOpening(true);
           revealTimerRef.current = window.setTimeout(() => {
-            finishReveal(incomingPhoto, backSlot, transitionId);
+            finishReveal(incomingPhoto, transitionId);
           }, CAROUSEL_REVEAL_MS + 80);
         });
       });
@@ -161,7 +164,7 @@ export default function HeroVisual() {
     return () => {
       cancelled = true;
     };
-  }, [finishReveal, incomingPhoto, slotPhotos]);
+  }, [finishReveal, incomingPhoto]);
 
   useEffect(() => {
     if (incomingPhoto !== null || queuedPhotoRef.current === null) return;
@@ -171,61 +174,110 @@ export default function HeroVisual() {
   }, [currentPhoto, incomingPhoto, showPhoto]);
 
   useEffect(() => {
-    if (!motionPreferenceChecked || prefersReducedMotion || incomingPhoto !== null) return;
+    if (!motionPreferenceChecked || prefersReducedMotion || isPaused || incomingPhoto !== null) return;
     rotationTimerRef.current = window.setTimeout(() => {
       showPhoto(currentPhotoRef.current + 1);
     }, CAROUSEL_INTERVAL_MS);
     return () => {
       if (rotationTimerRef.current !== null) window.clearTimeout(rotationTimerRef.current);
     };
-  }, [currentPhoto, incomingPhoto, motionPreferenceChecked, prefersReducedMotion, showPhoto]);
+  }, [currentPhoto, incomingPhoto, isPaused, motionPreferenceChecked, prefersReducedMotion, showPhoto]);
 
   useEffect(() => () => {
     clearRevealTimer();
     if (rotationTimerRef.current !== null) window.clearTimeout(rotationTimerRef.current);
   }, []);
 
-  const backSlot = frontSlot === 0 ? 1 : 0;
+  const latestPhotoIndex = () => queuedPhotoRef.current ?? incomingPhotoRef.current ?? currentPhotoRef.current;
+  const current = HERO_PHOTOS[currentPhoto];
+  const incoming = incomingPhoto === null ? null : HERO_PHOTOS[incomingPhoto];
+  const previousPhoto = HERO_PHOTOS[(currentPhoto - 1 + HERO_PHOTOS.length) % HERO_PHOTOS.length];
+  const nextPhoto = HERO_PHOTOS[(currentPhoto + 1) % HERO_PHOTOS.length];
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showPhoto(latestPhotoIndex() - 1, prefersReducedMotion);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showPhoto(latestPhotoIndex() + 1, prefersReducedMotion);
+    }
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.closest("button")) return;
+    swipeStartRef.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start) return;
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < SWIPE_DISTANCE_PX || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    showPhoto(latestPhotoIndex() + (deltaX < 0 ? 1 : -1), prefersReducedMotion);
+  };
 
   return (
-    <div className={styles.visual}>
-      {slotPhotos.map((photoIndex, slotIndex) => {
-        const photo = HERO_PHOTOS[photoIndex];
-        const isCurrent = slotIndex === frontSlot;
-        const isIncoming = incomingPhoto !== null && slotIndex === backSlot;
-        return (
+    <div
+      className={styles.visual}
+      tabIndex={0}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Restaurant photographs"
+      onKeyDown={onKeyDown}
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => {
+        swipeStartRef.current = null;
+      }}
+    >
+      {incoming && (
+        <Image
+          ref={incomingRef}
+          className={styles.incoming}
+          src={incoming.src}
+          alt=""
+          fill
+          sizes={PHOTO_SIZES}
+          draggable={false}
+          aria-hidden="true"
+        />
+      )}
+      {(["left", "right"] as const).map((side) => (
+        <div
+          key={side}
+          className={[
+            styles.door,
+            side === "left" ? styles.doorLeft : styles.doorRight,
+            isOpening ? styles.doorOpen : "",
+            isSnapping || prefersReducedMotion ? styles.doorSnap : "",
+          ].filter(Boolean).join(" ")}
+          onTransitionEnd={(event) => {
+            if (!isOpening || side !== "left" || event.propertyName !== "transform") return;
+            if (incomingPhotoRef.current === null) return;
+            finishReveal(incomingPhotoRef.current, transitionIdRef.current);
+          }}
+        >
           <Image
-            key={slotIndex}
-            ref={(node) => {
-              slotRefs.current[slotIndex] = node;
-            }}
-            className={[
-              styles.photo,
-              isCurrent ? styles.current : "",
-              isIncoming ? styles.incoming : "",
-              isIncoming && isRevealing ? styles.revealing : "",
-              !isCurrent && !isIncoming ? styles.idle : "",
-            ].filter(Boolean).join(" ")}
-            src={photo.src}
-            alt={isCurrent ? photo.alt : ""}
+            className={styles.photo}
+            src={current.src}
+            alt={side === "left" ? current.alt : ""}
             fill
-            priority={slotIndex === 0}
+            priority={currentPhoto === 0}
             sizes={PHOTO_SIZES}
             draggable={false}
-            aria-hidden={!isCurrent}
-            onTransitionEnd={(event) => {
-              if (!isIncoming || event.propertyName !== "clip-path") return;
-              finishReveal(photoIndex, slotIndex, transitionIdRef.current);
-            }}
+            aria-hidden={side !== "left"}
           />
-        );
-      })}
+        </div>
+      ))}
       <nav className={styles.sceneNavigation} aria-label="Hero photographs">
         <button
           className={styles.sceneArrow}
           type="button"
-          onClick={() => showPhoto(currentPhoto - 1, prefersReducedMotion)}
-          aria-label={`Show previous photograph: ${HERO_PHOTOS[(currentPhoto - 1 + HERO_PHOTOS.length) % HERO_PHOTOS.length].label}`}
+          onClick={() => showPhoto(latestPhotoIndex() - 1, prefersReducedMotion)}
+          aria-label={`Show previous photograph: ${previousPhoto.label}`}
         >
           <span aria-hidden="true">‹</span>
         </button>
@@ -242,10 +294,19 @@ export default function HeroVisual() {
           </button>
         ))}
         <button
+          className={styles.pauseButton}
+          type="button"
+          onClick={() => setIsPaused((paused) => !paused)}
+          aria-label={isPaused ? "Play photograph rotation" : "Pause photograph rotation"}
+          aria-pressed={isPaused}
+        >
+          <span aria-hidden="true">{isPaused ? "▶" : "❚❚"}</span>
+        </button>
+        <button
           className={styles.sceneArrow}
           type="button"
-          onClick={() => showPhoto(currentPhoto + 1, prefersReducedMotion)}
-          aria-label={`Show next photograph: ${HERO_PHOTOS[(currentPhoto + 1) % HERO_PHOTOS.length].label}`}
+          onClick={() => showPhoto(latestPhotoIndex() + 1, prefersReducedMotion)}
+          aria-label={`Show next photograph: ${nextPhoto.label}`}
         >
           <span aria-hidden="true">›</span>
         </button>
