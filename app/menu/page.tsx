@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import MenuSectionNavigation from "./MenuSectionNavigation";
 import { restaurant, shareImages } from "../site-info";
@@ -79,7 +80,7 @@ export default function MenuPage() {
       <div className={styles.menuShell}>
         <header className={styles.menuIntro}>
           <h1>Bohemian Beirut menu</h1>
-          <p>Food and drinks at {restaurant.address}, {restaurant.locality}. Call <a href={restaurant.phoneLink}>{restaurant.phone}</a> to order, ask about <a href="/#catering">catering</a>, or see hours and directions at the bottom of the page.</p>
+          <p>Food and drinks at {restaurant.address}, {restaurant.addressLocality}, {restaurant.addressRegion} <span className={styles.nowrap}>{restaurant.postalCode}</span>. Call <a href={restaurant.phoneLink}>{restaurant.phone}</a> to order, ask about <Link href="/#catering">catering</Link>, or see hours and directions at the bottom of the page.</p>
         </header>
         <div className={styles.menuLayout}>
           <MenuSectionNavigation foodSections={foodSections} drinkSections={drinkSections} />

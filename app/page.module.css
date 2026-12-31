@@ -35,6 +35,7 @@
 .descriptor { margin: 19px 0 12px; color: var(--plum); font-size: 16px; line-height: 1.5; }
 .heroFacts { margin: 0 0 22px; color: #554d58; font-size: 14px; line-height: 1.5; }
 .heroFacts a { color: inherit; text-underline-offset: 3px; }
+.nowrap { white-space: nowrap; }
 .cateringCopy a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
 .actions { display: flex; justify-content: center; gap: 10px; width: min(100%, 360px); margin-inline: auto; }
 .photoFrame { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 50% 50% 0 0 / 20% 20% 0 0; }
@@ -79,6 +80,14 @@
 .spot a.spotAddress { color: #625c61; font-size: 14px; font-weight: 400; line-height: 1.5; text-align: center; }
 @media (hover: hover) {
   .spot a.spotAddress:hover { color: #273d35; text-decoration-thickness: 2px; }
+}
+
+@media (min-width: 760px) and (max-width: 980px) {
+  .hero { gap: 28px; }
+  .heroEyebrow { letter-spacing: .08em; gap: 8px; font-size: 11px; white-space: nowrap; }
+  .heroEyebrow::before { width: 22px; }
+  .hero h1 { font-size: clamp(56px, 8vw, 76px); }
+  .descriptor { max-width: none; }
 }
 
 @media (min-width: 760px) {

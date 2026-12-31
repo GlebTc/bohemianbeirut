@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     title: "Bohemian Beirut | Lebanese restaurant in Dundas",
     description: "Visit Bohemian Beirut at 90 King St W in Dundas, Ontario. See hours, call 905-627-5745, get directions, read the menu, or ask about catering.",
     url: "/",
+    siteName: restaurant.name,
     images: [shareImages.home],
   },
   twitter: {
@@ -35,7 +36,7 @@ export default function Home() {
           <p className={styles.heroEyebrow}>Lebanese food <span>·</span> Dundas, Ontario</p>
           <h1 id="hero-title"><span>Never</span>{" "}<span>Leave</span>{" "}<span>Empty</span></h1>
           <p className={styles.descriptor}>Made for sharing, with a place at the table for everyone.</p>
-          <p className={styles.heroFacts}>Bohemian Beirut · {restaurant.address}, {restaurant.locality} · <a href={restaurant.phoneLink}>{restaurant.phone}</a></p>
+          <p className={styles.heroFacts}>Bohemian Beirut · {restaurant.address}, {restaurant.addressLocality}, {restaurant.addressRegion} <span className={styles.nowrap}>{restaurant.postalCode}</span> · <a href={restaurant.phoneLink}>{restaurant.phone}</a></p>
           <div className={styles.actions} id="hero-actions">
             <Link className="action actionFilled actionStandard" href="/menu"><span className="actionLabel">Menu</span></Link>
             <a className="action actionOutlined actionStandard" href={restaurant.phoneLink} aria-label="Call Bohemian Beirut"><span className="actionLabel">Call</span></a>

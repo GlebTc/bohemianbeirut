@@ -5,6 +5,7 @@
 .menuIntro h1 { margin: 0 0 8px; color: var(--green); font-family: var(--serif); font-size: clamp(32px, 8vw, 44px); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
 .menuIntro p { margin: 0; max-width: 62ch; color: #514b52; font-size: 15px; line-height: 1.55; }
 .menuIntro a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.nowrap { white-space: nowrap; }
 .drinksHeading { margin: 36px 0 8px; color: var(--green); font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: -.03em; }
 .menuLayout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .menuNavigation {

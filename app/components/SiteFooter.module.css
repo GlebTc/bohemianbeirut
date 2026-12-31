@@ -47,6 +47,7 @@
   margin-bottom: 3px !important;
 }
 .addressLabel { font-weight: 700; }
+.nowrap { white-space: nowrap; }
 
 .visitActions {
   display: flex;

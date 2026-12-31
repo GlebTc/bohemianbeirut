@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { restaurant } from "../site-info";
 import styles from "./SiteFooter.module.css";
 
@@ -6,7 +7,7 @@ export default function SiteFooter() {
     <div className={styles.columns}>
       <section className={`${styles.group} ${styles.visitGroup}`} aria-labelledby="footer-visit-title">
         <h2 id="footer-visit-title">Visit Bohemian Beirut</h2>
-        <p className={styles.address}><span className={styles.addressLabel}>{restaurant.name}</span><br />{restaurant.address}<br />{restaurant.locality}</p>
+        <p className={styles.address}><span className={styles.addressLabel}>{restaurant.name}</span><br />{restaurant.address}<br />{restaurant.addressLocality}, {restaurant.addressRegion} <span className={styles.nowrap}>{restaurant.postalCode}</span></p>
         <div className={styles.visitActions}>
           <a className={`action actionFilledReverse actionStandard ${styles.footerAction}`} href={restaurant.directions} target="_blank" rel="noopener noreferrer"><span className="actionLabel">Get directions</span></a>
         </div>
@@ -23,7 +24,7 @@ export default function SiteFooter() {
       <section className={`${styles.group} ${styles.exploreGroup}`} aria-labelledby="footer-explore-title">
         <h2 id="footer-explore-title">More</h2>
         <nav className={styles.moreActions} aria-label="More from Bohemian Beirut">
-          <a className={`action actionFilledReverse actionStandard ${styles.footerAction}`} href="/#catering"><span className="actionLabel">Catering</span></a>
+          <Link className={`action actionFilledReverse actionStandard ${styles.footerAction}`} href="/#catering"><span className="actionLabel">Catering</span></Link>
           <a className={`action actionFilledReverse actionStandard ${styles.footerAction}`} href={restaurant.instagram} target="_blank" rel="noopener noreferrer"><span className="actionLabel">Instagram</span></a>
           <a className={`action actionFilledReverse actionStandard ${styles.footerAction}`} href={restaurant.tripadvisor} target="_blank" rel="noopener noreferrer"><span className="actionLabel">Tripadvisor</span></a>
         </nav>
