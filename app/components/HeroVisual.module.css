@@ -3,74 +3,128 @@
   inset: 0;
   overflow: hidden;
   touch-action: pan-y;
+  background: #2a3330;
 }
 .visual:focus-visible { outline: 2px solid var(--cream); outline-offset: -4px; }
-.photo, .incoming {
+
+.slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.slideCurrent,
+.slideLeaving { z-index: 1; opacity: 1; }
+.slideIncoming { z-index: 2; opacity: 0; }
+.slideIncomingVisible { opacity: 1; }
+.slideLeavingHidden { opacity: 0; }
+.slideIncoming,
+.slideLeaving {
+  transition: opacity 980ms var(--ease-brand);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.02);
+  transform-origin: center 46%;
+}
+.slideActive .media,
+.slideLeaving .media {
+  animation: ken-burns 7.2s ease-out forwards;
+}
+.paused .media { animation-play-state: paused; }
+
+.photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 51%;
-  opacity: 1;
 }
-.incoming { z-index: 0; }
-.door {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  transition: transform 850ms ease-in-out;
-}
-.doorLeft { clip-path: inset(0 calc(50% - 1px) 0 0); }
-.doorRight { clip-path: inset(0 0 0 calc(50% - 1px)); }
-.doorOpen.doorLeft { transform: translate3d(-50%, 0, 0); }
-.doorOpen.doorRight { transform: translate3d(50%, 0, 0); }
-.doorSnap { transition: none; }
-.sceneNavigation {
+
+.chrome {
   position: absolute;
   z-index: 3;
-  left: 50%;
-  bottom: 9px;
-  display: flex;
-  align-items: center;
-  gap: 1px;
-  padding: 0 4px;
-  border: 1px solid rgba(250, 242, 232, .55);
-  border-radius: 22px;
-  background: rgba(30, 42, 37, .58);
-  box-shadow: 0 2px 12px rgba(26, 31, 29, .2);
-  transform: translateX(-50%);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 52px 18px 14px;
+  background: linear-gradient(180deg, transparent 0%, rgba(18, 23, 21, .22) 42%, rgba(18, 23, 21, .66) 100%);
+  pointer-events: none;
 }
-.sceneDot {
-  width: 44px;
+.caption {
+  margin: 0 0 10px;
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(18, 23, 21, .45);
+}
+.progress {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+  pointer-events: auto;
+}
+.segment {
+  flex: 1 1 0;
+  min-width: 0;
   height: 44px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: flex-end;
   padding: 0;
   border: 0;
-  border-radius: 50%;
   background: transparent;
   cursor: pointer;
 }
-.dot { width: 7px; height: 7px; border-radius: 99px; background: rgba(250, 242, 232, .76); transition: width 260ms ease, background-color 260ms ease, transform 100ms ease; }
-.activeDot { width: 18px; background: var(--cream); }
-.sceneDot:active .dot { transform: scale(1.35); }
-.sceneDot:focus-visible { outline: 2px solid var(--cream); outline-offset: 1px; }
-@media (hover: hover) {
-  .sceneDot:hover .dot { background: #fff; }
+.track {
+  display: block;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(250, 242, 232, .42);
+}
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.fillActive { animation: fill-progress var(--carousel-interval, 5600ms) linear forwards; }
+.fillFull { transform: scaleX(1); }
+.paused .fillActive { animation-play-state: paused; }
+.segment:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 4px; }
+
+@keyframes ken-burns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.1); }
+}
+@keyframes fill-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-@media (max-width: 220px) {
-  .sceneDot { width: 28px; }
+@media (hover: hover) {
+  .segment:hover .track { background: rgba(250, 242, 232, .52); }
 }
 
 @media (max-width: 759px) {
-  .sceneNavigation { display: none; }
+  .chrome { padding: 56px 16px 14px; }
+  .caption { margin-bottom: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .door, .dot { transition: none; }
+  .slideIncoming,
+  .slideLeaving,
+  .media,
+  .fill { transition: none; animation: none; }
+  .slideActive .media { transform: scale(1); }
+  .fillActive { transform: scaleX(1); }
 }

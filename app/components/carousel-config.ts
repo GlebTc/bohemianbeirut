@@ -1,2 +1,2 @@
-export const CAROUSEL_INTERVAL_MS = 3000;
-export const CAROUSEL_REVEAL_MS = 850;
+export const CAROUSEL_INTERVAL_MS = 5600;
+export const CAROUSEL_REVEAL_MS = 980;
