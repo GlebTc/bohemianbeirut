@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   description: "Visit Bohemian Beirut at 90 King St W in Dundas, Ontario. See hours, call 905-627-5745, get directions, read the menu, or ask about catering.",
   alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
+    locale: "en_CA",
     title: "Bohemian Beirut | Lebanese restaurant in Dundas",
     description: "Visit Bohemian Beirut at 90 King St W in Dundas, Ontario. See hours, call 905-627-5745, get directions, read the menu, or ask about catering.",
     url: "/",

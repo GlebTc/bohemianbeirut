@@ -36,7 +36,7 @@
 .heroFacts { margin: 0 0 22px; color: #554d58; font-size: 14px; line-height: 1.5; }
 .heroFacts a { color: inherit; text-underline-offset: 3px; }
 .nowrap { white-space: nowrap; }
-.cateringCopy a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.prep a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
 .actions { display: flex; justify-content: center; gap: 10px; width: min(100%, 360px); margin-inline: auto; }
 .photoFrame { position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 50% 50% 0 0 / 20% 20% 0 0; }
 

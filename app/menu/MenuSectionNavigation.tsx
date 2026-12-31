@@ -76,10 +76,33 @@ export default function MenuSectionNavigation({ foodSections, drinkSections }: P
       if (!target) return;
       jumpingToRef.current = id;
       setActiveId(id);
-      scrollToSection(target, {
-        onComplete: () => completeJump(id),
-        onInterrupt: releaseJump,
-      });
+      const expectedDrinks = Boolean(document.getElementById("drinks-menu")?.contains(target));
+      const started = performance.now();
+      const scrollWhenReady = () => {
+        const nav = navigationRef.current;
+        const group = nav?.querySelector("[aria-label$='categories']");
+        const label = group?.getAttribute("aria-label") ?? "";
+        const ready = expectedDrinks ? label.startsWith("Drinks") : label.startsWith("Food");
+        if (!ready && performance.now() - started < 800) {
+          window.requestAnimationFrame(scrollWhenReady);
+          return;
+        }
+        updateHeight();
+        scrollToSection(target, {
+          onComplete: () => {
+            updateHeight();
+            const stickyBottom = (Number.parseFloat(getComputedStyle(nav!).top) || 0) + (nav?.getBoundingClientRect().height ?? 0);
+            const heading = target.querySelector("h2") ?? target;
+            const headingTop = heading.getBoundingClientRect().top;
+            if (headingTop < stickyBottom + 8) {
+              window.scrollTo({ top: Math.max(0, window.scrollY + headingTop - stickyBottom - 8), behavior: "instant" });
+            }
+            completeJump(id);
+          },
+          onInterrupt: releaseJump,
+        });
+      };
+      window.requestAnimationFrame(scrollWhenReady);
     };
     const onPopState = () => {
       const id = resolveMenuSectionId(decodeURIComponent(window.location.hash.slice(1)));

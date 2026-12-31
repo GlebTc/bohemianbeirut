@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   description: menuDescription,
   alternates: { canonical: "/menu" },
   openGraph: {
+    type: "website",
+    locale: "en_CA",
     title: menuShareTitle,
     description: menuDescription,
     url: "/menu",
