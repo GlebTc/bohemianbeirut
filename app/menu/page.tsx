@@ -1,10 +1,31 @@
+import type { Metadata } from "next";
 import SiteHeader from "../components/SiteHeader";
 import MenuSectionNavigation from "./MenuSectionNavigation";
-import { restaurant } from "../site-info";
-import { MENU_GRATUITY_NOTE, sectionsForView, type MenuItem, type MenuSection, type MenuView } from "./menu-data";
+import { restaurant, shareImages } from "../site-info";
+import { MENU_GRATUITY_NOTE, sectionsForView, type MenuItem, type MenuSection } from "./menu-data";
 import styles from "./menu.module.css";
 
-type Props = { searchParams: Promise<{ view?: string }> };
+const menuShareTitle = "Food & Drinks Menu | Bohemian Beirut";
+const menuDescription = "Read the Bohemian Beirut food and drinks menu in Dundas, including lunch, mezza, mains, dessert, coffee, cocktails, beer, and wine, with prices.";
+
+export const metadata: Metadata = {
+  title: { absolute: menuShareTitle },
+  description: menuDescription,
+  alternates: { canonical: "/menu" },
+  openGraph: {
+    title: menuShareTitle,
+    description: menuDescription,
+    url: "/menu",
+    siteName: restaurant.name,
+    images: [shareImages.menu],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: menuShareTitle,
+    description: menuDescription,
+    images: [shareImages.menu],
+  },
+};
 
 function MenuItemRow({ item }: { item: MenuItem }) {
   return (
@@ -45,27 +66,34 @@ function MenuContents({ sections }: { sections: MenuSection[] }) {
         {section.items.map((item) => <MenuItemRow item={item} key={item.name} />)}
       </section>
     ))}
-    <p className={styles.menuNote}>{MENU_GRATUITY_NOTE}</p>
-    <div className={styles.orderCall}><a className="action actionFilled actionCompact" href={restaurant.phoneLink}><span className="actionLabel">Call to order</span></a></div>
   </div>;
 }
 
-export default async function MenuPage({ searchParams }: Props) {
-  const { view: requestedView } = await searchParams;
-  const view: MenuView = requestedView === "drinks" ? "drinks" : "food";
-  const sections = sectionsForView(view);
+export default function MenuPage() {
+  const foodSections = sectionsForView("food");
+  const drinkSections = sectionsForView("drinks");
 
   return (
     <main className={styles.page}>
       <SiteHeader menuPage />
       <div className={styles.menuShell}>
-        <h1 className={styles.visuallyHidden}>Bohemian Beirut menu</h1>
+        <header className={styles.menuIntro}>
+          <h1>Bohemian Beirut menu</h1>
+          <p>Food and drinks at {restaurant.address}, {restaurant.locality}. Call <a href={restaurant.phoneLink}>{restaurant.phone}</a> to order, ask about <a href="/#catering">catering</a>, or see hours and directions at the bottom of the page.</p>
+        </header>
         <div className={styles.menuLayout}>
-          <MenuSectionNavigation view={view} sections={sections} />
+          <MenuSectionNavigation foodSections={foodSections} drinkSections={drinkSections} />
           <div className={styles.menuColumn}>
-            <div key={view} className={styles.viewContent}>
-              <MenuContents sections={sections} />
+            <div className={styles.viewContent} id="food-menu">
+              <h2 className={styles.visuallyHidden}>Food</h2>
+              <MenuContents sections={foodSections} />
             </div>
+            <div className={styles.viewContent} id="drinks-menu">
+              <h2 className={styles.drinksHeading}>Drinks</h2>
+              <MenuContents sections={drinkSections} />
+            </div>
+            <p className={styles.menuNote}>{MENU_GRATUITY_NOTE}</p>
+            <div className={styles.orderCall}><a className="action actionFilled actionCompact" href={restaurant.phoneLink}><span className="actionLabel">Call to order</span></a></div>
           </div>
         </div>
       </div>

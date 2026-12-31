@@ -85,10 +85,22 @@ a:active { opacity: .72; }
 .action:active::before { transform: translateY(0); border-radius: inherit; transition-duration: 120ms; }
 .iconControl:active:not(:disabled) { background: rgba(250, 242, 232, .2); }
 ::selection { background: var(--rose); color: var(--plum); }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-scroll-effects] [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 560ms var(--ease-brand), transform 560ms var(--ease-brand);
+  }
+  html[data-scroll-effects] [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .action, .action::before, .iconControl { transition: none; }
   .action::before { display: none; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
   @media (hover: hover) {
     .actionFilled:hover { background: #31463f; }
     .actionOutlined:hover { background: rgba(63, 88, 80, .13); }

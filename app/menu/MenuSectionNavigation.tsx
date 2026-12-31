@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { scrollToSection } from "../scroll-to-section";
 import { resolveMenuSectionId, type MenuSection, type MenuView } from "./menu-data";
 import styles from "./menu.module.css";
 
-type Props = { view: MenuView; sections: MenuSection[] };
+type Props = { foodSections: MenuSection[]; drinkSections: MenuSection[] };
 
-export default function MenuSectionNavigation({ view, sections }: Props) {
+export default function MenuSectionNavigation({ foodSections, drinkSections }: Props) {
   const navigationRef = useRef<HTMLElement>(null);
   const jumpingToRef = useRef<string | null>(null);
+  const sections = [...foodSections, ...drinkSections];
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
+  const view: MenuView = drinkSections.some((section) => section.id === activeId) ? "drinks" : "food";
+  const visibleSections = view === "drinks" ? drinkSections : foodSections;
   const sectionIds = sections.map(({ id }) => id).join(",");
 
   useEffect(() => {
@@ -69,53 +71,46 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) releaseJump();
     };
-    const onPopState = () => {
-      const id = resolveMenuSectionId(decodeURIComponent(window.location.hash.slice(1)));
-      const target = ids.includes(id) ? document.getElementById(id) : null;
-      if (!target) {
-        jumpingToRef.current = null;
-        setActiveId(ids[0] ?? "");
-        return;
-      }
-      jumpingToRef.current = id;
-      setActiveId(id);
-      requestAnimationFrame(() => scrollToSection(target, {
-        onComplete: () => completeJump(id),
-        onInterrupt: releaseJump,
-      }));
-    };
-
-    const onCategoryClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-menu-category]") : null;
-      if (!link) return;
-      const id = resolveMenuSectionId(decodeURIComponent(new URL(link.href).hash.slice(1)));
+    const jumpToId = (id: string) => {
       const target = document.getElementById(id);
       if (!target) return;
-      event.preventDefault();
       jumpingToRef.current = id;
       setActiveId(id);
-      const nextUrl = `${window.location.pathname}${window.location.search}#${id}`;
-      if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
-        window.history.pushState(window.history.state, "", nextUrl);
-      }
       scrollToSection(target, {
         onComplete: () => completeJump(id),
         onInterrupt: releaseJump,
       });
     };
+    const onPopState = () => {
+      const id = resolveMenuSectionId(decodeURIComponent(window.location.hash.slice(1)));
+      if (!ids.includes(id)) {
+        jumpingToRef.current = null;
+        setActiveId(ids[0] ?? "");
+        return;
+      }
+      jumpToId(id);
+    };
+
+    const onCategoryClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-menu-category], a[data-menu-view]") : null;
+      if (!link) return;
+      const id = resolveMenuSectionId(decodeURIComponent(new URL(link.href).hash.slice(1)));
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      const nextUrl = `${window.location.pathname}#${id}`;
+      if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
+        window.history.pushState(window.history.state, "", nextUrl);
+      }
+      jumpToId(id);
+    };
 
     const initialHash = resolveMenuSectionId(decodeURIComponent(window.location.hash.slice(1)));
     if (ids.includes(initialHash)) {
-      const target = document.getElementById(initialHash);
-      if (target) {
-        jumpingToRef.current = initialHash;
-        setActiveId(initialHash);
-        requestAnimationFrame(() => scrollToSection(target, {
-          onComplete: () => completeJump(initialHash),
-          onInterrupt: releaseJump,
-        }));
-      }
+      jumpToId(initialHash);
+    } else if (new URLSearchParams(window.location.search).get("view") === "drinks") {
+      jumpToId("hot-drinks");
     } else {
       setActiveId(ids[0] ?? "");
     }
@@ -140,17 +135,17 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
       if (previousMobileHeight) root.style.setProperty("--menu-mobile-controls-height", previousMobileHeight);
       else root.style.removeProperty("--menu-mobile-controls-height");
     };
-  }, [sectionIds, view]);
+  }, [sectionIds]);
 
   const viewChoices = (
     <div className={styles.viewChoices} role="group" aria-label="Menu type">
-      <Link className={view === "food" ? styles.activeView : styles.viewChoice} href="/menu#lunch" scroll={false} aria-current={view === "food" ? "page" : undefined}>Food</Link>
-      <Link className={view === "drinks" ? styles.activeView : styles.viewChoice} href="/menu?view=drinks#hot-drinks" scroll={false} aria-current={view === "drinks" ? "page" : undefined}>Drinks</Link>
+      <a className={view === "food" ? styles.activeView : styles.viewChoice} href="#lunch" data-menu-view aria-current={view === "food" ? "true" : undefined}>Food</a>
+      <a className={view === "drinks" ? styles.activeView : styles.viewChoice} href="#hot-drinks" data-menu-view aria-current={view === "drinks" ? "true" : undefined}>Drinks</a>
     </div>
   );
   const categoryChoices = (className: string, key?: string) => (
     <div className={className} key={key} role="group" aria-label={`${view === "food" ? "Food" : "Drinks"} categories`}>
-      {sections.map((section) => (
+      {visibleSections.map((section) => (
         <a
           key={section.id}
           className={activeId === section.id ? styles.activeCategory : styles.category}
@@ -173,7 +168,7 @@ export default function MenuSectionNavigation({ view, sections }: Props) {
       <aside className={styles.desktopIndex} aria-label={`${view === "food" ? "Food" : "Drinks"} menu index`}>
         {viewChoices}
         <nav className={styles.desktopCategories} aria-label="Menu sections">
-          {sections.map((section) => (
+          {visibleSections.map((section) => (
             <a
               key={section.id}
               className={activeId === section.id ? styles.activeIndexLink : styles.indexLink}

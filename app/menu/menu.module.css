@@ -1,6 +1,11 @@
 .page { min-height: 100vh; }
 .menuShell { width: min(100% - 40px, 1180px); margin: 0 auto; padding: var(--mobile-topbar-height) 0 72px; }
 .visuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.menuIntro { padding: 18px 0 8px; }
+.menuIntro h1 { margin: 0 0 8px; color: var(--green); font-family: var(--serif); font-size: clamp(32px, 8vw, 44px); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
+.menuIntro p { margin: 0; max-width: 62ch; color: #514b52; font-size: 15px; line-height: 1.55; }
+.menuIntro a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.drinksHeading { margin: 36px 0 8px; color: var(--green); font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: -.03em; }
 .menuLayout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .menuNavigation {
   position: sticky;
@@ -106,6 +111,7 @@
 
 @media (min-width: 760px) {
   .menuShell { padding-top: 11px; }
+  .menuIntro { padding-top: 8px; }
   .menuLayout { grid-template-columns: 166px minmax(0, 650px); gap: clamp(36px, 6vw, 82px); align-items: start; }
   .menuNavigation { top: 100px; display: none; }
   .desktopIndex { position: sticky; top: 116px; display: block; align-self: start; }
@@ -131,6 +137,10 @@
   .menuNavigation { margin-inline: -16px; }
   .viewChoices { padding-inline: 16px; }
   .categoryChoices { padding-inline: 16px; }
+}
+
+@media (max-width: 26rem) {
+  .drinksCategories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 23rem) {

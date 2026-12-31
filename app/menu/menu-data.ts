@@ -519,4 +519,8 @@ export const menuSections: MenuSection[] = [
 
 export const sectionsForView = (view: MenuView) => menuSections.filter((section) => section.view === view);
 
-export const resolveMenuSectionId = (id: string) => (id === "wine" ? "white-wine" : id);
+export const resolveMenuSectionId = (id: string) => {
+  if (id === "wine") return "white-wine";
+  if (id === "mimi") return "dessert";
+  return id;
+};
